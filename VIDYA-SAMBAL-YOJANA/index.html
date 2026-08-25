@@ -571,118 +571,29 @@ body{
     color:#344054;
 }
 
+/* ================================
+   SMALL VISITOR COUNTER
+================================ */
 
-/* =========================================================
-   VISITOR COUNTER
-========================================================= */
-
-.visitor-counter{
-
-    margin-top:18px;
-
-    background:
-        linear-gradient(
-            135deg,
-            #061d43,
-            #0d47a1,
-            #1565c0
-        );
-
-    color:#fff;
-
-    border-radius:18px;
-
-    padding:22px 15px;
-
+.small-visitor-counter{
     text-align:center;
-
-    box-shadow:
-        0 8px 25px
-        rgba(13,71,161,.20);
-
-    position:relative;
-
-    overflow:hidden;
+    margin:14px 0 4px;
+    font-size:13px;
+    color:#667085;
 }
 
-.visitor-counter::before{
-
-    content:"";
-
-    position:absolute;
-
-    width:160px;
-    height:160px;
-
-    border-radius:50%;
-
-    background:
-        rgba(255,255,255,.05);
-
-    left:-70px;
-    top:-90px;
+.small-visitor-counter strong{
+    color:#0d47a1;
+    font-weight:800;
 }
 
-.visitor-counter::after{
-
-    content:"";
-
-    position:absolute;
-
-    width:180px;
-    height:180px;
-
-    border-radius:50%;
-
-    background:
-        rgba(255,255,255,.05);
-
-    right:-80px;
-    bottom:-120px;
+.small-visitor-counter .live-dot{
+    color:#16a34a;
+    font-size:10px;
+    margin-left:4px;
 }
 
-.visitor-content{
-
-    position:relative;
-
-    z-index:2;
-}
-
-.visitor-icon{
-
-    font-size:29px;
-
-    margin-bottom:2px;
-}
-
-.visitor-title{
-
-    font-size:14px;
-
-    opacity:.9;
-}
-
-.visitor-number{
-
-    font-size:40px;
-
-    line-height:1.2;
-
-    font-weight:900;
-
-    letter-spacing:1px;
-
-    margin:4px 0;
-}
-
-.visitor-status{
-
-    font-size:12px;
-
-    opacity:.72;
-}
-
-
+    
 /* =========================================================
    FOOTER
 ========================================================= */
@@ -1097,36 +1008,11 @@ body{
      VISITOR COUNTER
 ====================================================== -->
 
-<section class="visitor-counter">
-
-    <div class="visitor-content">
-
-        <div class="visitor-icon">
-            👥
-        </div>
-
-        <div class="visitor-title">
-            Total Visitors
-        </div>
-
-        <div
-            class="visitor-number"
-            id="visitorCount"
-        >
-            ...
-        </div>
-
-        <div
-            class="visitor-status"
-            id="visitorStatus"
-        >
-            Live Counter Loading...
-        </div>
-
-    </div>
-
-</section>
-
+<div class="small-visitor-counter">
+    👥 Visitors:
+    <strong id="visitorCount">...</strong>
+    <span class="live-dot">●</span>
+</div>
 
 
 <!-- =====================================================
