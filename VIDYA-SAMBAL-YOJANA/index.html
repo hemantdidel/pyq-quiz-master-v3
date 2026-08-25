@@ -1,18 +1,461 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>विद्या संबल योजना Merit Calculator</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:
+    "Noto Sans Devanagari",
+    "Segoe UI",
+    Arial,
+    sans-serif;
+    background:linear-gradient(135deg,#eef4ff,#f8fbff);
+    color:#172033;
+}
+
+/* MAIN CONTAINER */
+
+.calculator-wrapper{
+    max-width:950px;
+    margin:25px auto;
+    padding:15px;
+}
+
+/* HEADER */
+
+.calculator-header{
+    background:linear-gradient(135deg,#0d47a1,#1565c0);
+    color:white;
+    padding:25px 20px;
+    border-radius:20px 20px 0 0;
+    text-align:center;
+    box-shadow:0 8px 25px rgba(13,71,161,.25);
+}
+
+.calculator-header h1{
+    font-size:30px;
+    margin-bottom:7px;
+}
+
+.calculator-header p{
+    font-size:15px;
+    opacity:.9;
+}
+
+/* POST BUTTONS */
+
+.post-selector{
+    background:white;
+    padding:18px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+    box-shadow:0 5px 20px rgba(0,0,0,.07);
+}
+
+.post-btn{
+    border:none;
+    background:#edf2fa;
+    color:#173b70;
+    padding:14px 8px;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:15px;
+    font-weight:700;
+    transition:.25s;
+}
+
+.post-btn:hover{
+    transform:translateY(-2px);
+    background:#dbe8ff;
+}
+
+.post-btn.active{
+    background:linear-gradient(135deg,#1565c0,#0d47a1);
+    color:white;
+    box-shadow:0 5px 14px rgba(21,101,192,.3);
+}
+
+/* CALCULATOR */
+
+.calculator-card{
+    background:white;
+    margin-top:15px;
+    padding:25px;
+    border-radius:18px;
+    box-shadow:0 6px 25px rgba(0,0,0,.08);
+}
+
+.post-title{
+    text-align:center;
+    color:#0d47a1;
+    font-size:24px;
+    margin-bottom:5px;
+}
+
+.post-subtitle{
+    text-align:center;
+    color:#667085;
+    margin-bottom:22px;
+}
+
+/* INPUT GRID */
+
+.input-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:16px;
+}
+
+.input-box{
+    background:#f8fafc;
+    padding:15px;
+    border:1px solid #e1e7ef;
+    border-radius:13px;
+}
+
+.input-box label{
+    display:block;
+    font-weight:700;
+    margin-bottom:8px;
+    color:#26364d;
+}
+
+.input-box small{
+    display:block;
+    color:#667085;
+    margin-bottom:8px;
+}
+
+.input-box input{
+    width:100%;
+    padding:13px;
+    border:1px solid #cbd5e1;
+    border-radius:9px;
+    font-size:17px;
+    outline:none;
+}
+
+.input-box input:focus{
+    border-color:#1565c0;
+    box-shadow:0 0 0 3px rgba(21,101,192,.1);
+}
+
+/* RESULT */
+
+.result-box{
+    margin-top:25px;
+    background:linear-gradient(135deg,#edf5ff,#f8fbff);
+    border:1px solid #cfe0fa;
+    border-radius:16px;
+    padding:22px;
+    text-align:center;
+}
+
+.result-label{
+    color:#475467;
+    font-weight:600;
+}
+
+.final-score{
+    font-size:48px;
+    font-weight:800;
+    color:#0d47a1;
+    margin:5px 0;
+}
+
+.out-of{
+    color:#667085;
+}
+
+/* TABLE */
+
+.table-wrapper{
+    overflow-x:auto;
+    margin-top:20px;
+}
+
+.result-table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+}
+
+.result-table th{
+    background:#0d47a1;
+    color:white;
+    padding:12px;
+}
+
+.result-table td{
+    padding:11px;
+    border-bottom:1px solid #e5e7eb;
+}
+
+.result-table tr:last-child td{
+    font-weight:800;
+    background:#f1f6ff;
+}
+
+/* RESET */
+
+.reset-btn{
+    margin-top:18px;
+    border:none;
+    padding:11px 20px;
+    border-radius:9px;
+    background:#e9eef5;
+    color:#344054;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.reset-btn:hover{
+    background:#dce3ec;
+}
+
+/* NOTE */
+
+.note{
+    margin-top:20px;
+    padding:15px;
+    border-left:4px solid #1565c0;
+    background:#f7f9fc;
+    color:#667085;
+    line-height:1.7;
+    font-size:13px;
+}
+
+/* FOOTER */
+
+.calculator-footer{
+    margin-top:18px;
+    background:linear-gradient(135deg,#071f49,#0d47a1);
+    color:white;
+    padding:25px 15px;
+    text-align:center;
+    border-radius:18px;
+    box-shadow:0 7px 22px rgba(0,0,0,.15);
+}
+
+.footer-name{
+    font-size:20px;
+    font-weight:800;
+    margin-bottom:6px;
+}
+
+.footer-tagline{
+    font-size:13px;
+    opacity:.85;
+}
+
+.footer-line{
+    width:70px;
+    height:3px;
+    background:#fff;
+    margin:12px auto;
+    border-radius:10px;
+}
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+    .calculator-header h1{
+        font-size:23px;
+    }
+
+    .post-selector{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .input-grid{
+        grid-template-columns:1fr;
+    }
+
+    .calculator-card{
+        padding:17px;
+    }
+
+    .final-score{
+        font-size:40px;
+    }
+}
+
+@media(max-width:400px){
+
+    .post-selector{
+        grid-template-columns:1fr;
+    }
+
+    .post-btn{
+        padding:12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculator-wrapper">
+
+    <!-- HEADER -->
+
+    <div class="calculator-header">
+
+        <h1>📊 विद्या संबल योजना</h1>
+
+        <p>
+            पद के अनुसार Merit अंक Calculate करें
+        </p>
+
+    </div>
+
+
+    <!-- POST SELECTOR -->
+
+    <div class="post-selector">
+
+        <button class="post-btn active"
+                onclick="selectPost('level1',this)">
+            अध्यापक Level-1
+        </button>
+
+        <button class="post-btn"
+                onclick="selectPost('level2',this)">
+            अध्यापक Level-2
+        </button>
+
+        <button class="post-btn"
+                onclick="selectPost('senior',this)">
+            वरिष्ठ अध्यापक
+        </button>
+
+        <button class="post-btn"
+                onclick="selectPost('lecturer',this)">
+            व्याख्याता
+        </button>
+
+    </div>
+
+
+    <!-- CALCULATOR -->
+
+    <div class="calculator-card">
+
+        <h2 class="post-title" id="postTitle">
+            अध्यापक Level-1
+        </h2>
+
+        <p class="post-subtitle" id="postSubtitle">
+            लागू योग्यताओं के प्रतिशत दर्ज करें
+        </p>
+
+
+        <!-- INPUTS DYNAMICALLY GENERATED -->
+
+        <div class="input-grid" id="inputGrid"></div>
+
+
+        <!-- RESULT -->
+
+        <div class="result-box">
+
+            <div class="result-label">
+                आपकी कुल Merit
+            </div>
+
+            <div class="final-score" id="finalScore">
+                0.00
+            </div>
+
+            <div class="out-of">
+                अंक / 100
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table class="result-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>योग्यता</th>
+                            <th>आपके %</th>
+                            <th>अंकभार</th>
+                            <th>प्राप्त अंक</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="resultBody"></tbody>
+
+                </table>
+
+            </div>
+
+
+            <button class="reset-btn"
+                    onclick="resetCalculator()">
+                ↻ सभी अंक साफ करें
+            </button>
+
+        </div>
+
+
+        <div class="note">
+
+            <b>नोट:</b>
+            यह कैलकुलेटर ऊपर दिए गए अंकभार के अनुसार Merit की गणना करता है।
+            अंतिम चयन एवं मेरिट के लिए संबंधित विभाग की नवीनतम आधिकारिक
+            विज्ञप्ति/नियम मान्य होंगे।
+
+        </div>
+
+    </div>
+
+
+    <!-- ATTRACTIVE FOOTER -->
+
+    <footer class="calculator-footer">
+
+        <div class="footer-name">
+            ✨ Choudhary Hemant Didel ✨
+        </div>
+
+        <div class="footer-line"></div>
+
+        <div class="footer-tagline">
+            Vidya Sambal Yojana Merit Calculator
+        </div>
+
+        <div class="footer-tagline">
+            © 2026 • Developed with ❤️
+        </div>
+
+    </footer>
+
+</div>
+
+
 <script>
 
 /* ==========================================
-   VIDYA SAMBAL YOJANA
-   POST-WISE WEIGHTAGE
+   VIDYA SAMBAL POSTS & WEIGHTAGE
 ========================================== */
 
 const posts = {
-
-    /* ==============================
-       LEVEL 1
-       10th 30%
-       12th 40%
-       BSTC 30%
-    ============================== */
 
     level1: {
 
@@ -23,35 +466,27 @@ const posts = {
         fields: [
 
             {
-                id: "tenth",
-                name: "कक्षा 10वीं",
-                weight: 30
+                id:"tenth",
+                name:"कक्षा 10वीं",
+                weight:30
             },
 
             {
-                id: "twelfth",
-                name: "कक्षा 12वीं",
-                weight: 40
+                id:"twelfth",
+                name:"कक्षा 12वीं",
+                weight:40
             },
 
             {
-                id: "bstc",
-                name: "BSTC / D.El.Ed.",
-                weight: 30
+                id:"bed",
+                name:"B.Ed. / प्रशैक्षणिक योग्यता",
+                weight:30
             }
 
         ]
 
     },
 
-
-    /* ==============================
-       LEVEL 2
-       10th 20%
-       12th 20%
-       Graduation 30%
-       B.Ed. 30%
-    ============================== */
 
     level2: {
 
@@ -62,41 +497,33 @@ const posts = {
         fields: [
 
             {
-                id: "tenth",
-                name: "कक्षा 10वीं",
-                weight: 20
+                id:"tenth",
+                name:"कक्षा 10वीं",
+                weight:20
             },
 
             {
-                id: "twelfth",
-                name: "कक्षा 12वीं",
-                weight: 20
+                id:"twelfth",
+                name:"कक्षा 12वीं",
+                weight:20
             },
 
             {
-                id: "graduation",
-                name: "स्नातक",
-                weight: 30
+                id:"graduation",
+                name:"स्नातक",
+                weight:30
             },
 
             {
-                id: "bed",
-                name: "B.Ed.",
-                weight: 30
+                id:"bed",
+                name:"B.Ed. / प्रशैक्षणिक योग्यता",
+                weight:30
             }
 
         ]
 
     },
 
-
-    /* ==============================
-       SENIOR TEACHER
-       10th 10%
-       12th 10%
-       Graduation 50%
-       B.Ed. 30%
-    ============================== */
 
     senior: {
 
@@ -107,40 +534,33 @@ const posts = {
         fields: [
 
             {
-                id: "tenth",
-                name: "कक्षा 10वीं",
-                weight: 10
+                id:"tenth",
+                name:"कक्षा 10वीं",
+                weight:10
             },
 
             {
-                id: "twelfth",
-                name: "कक्षा 12वीं",
-                weight: 10
+                id:"twelfth",
+                name:"कक्षा 12वीं",
+                weight:10
             },
 
             {
-                id: "graduation",
-                name: "स्नातक",
-                weight: 50
+                id:"graduation",
+                name:"स्नातक",
+                weight:50
             },
 
             {
-                id: "bed",
-                name: "B.Ed.",
-                weight: 30
+                id:"bed",
+                name:"B.Ed. / प्रशैक्षणिक योग्यता",
+                weight:30
             }
 
         ]
 
     },
 
-
-    /* ==============================
-       LECTURER
-       Graduation 20%
-       Post Graduation 50%
-       B.Ed. 30%
-    ============================== */
 
     lecturer: {
 
@@ -151,21 +571,21 @@ const posts = {
         fields: [
 
             {
-                id: "graduation",
-                name: "स्नातक",
-                weight: 20
+                id:"graduation",
+                name:"स्नातक",
+                weight:20
             },
 
             {
-                id: "postgraduation",
-                name: "अधिस्नातक",
-                weight: 50
+                id:"postgraduation",
+                name:"अधिस्नातक",
+                weight:50
             },
 
             {
-                id: "bed",
-                name: "B.Ed.",
-                weight: 30
+                id:"bed",
+                name:"B.Ed. / प्रशैक्षणिक योग्यता",
+                weight:30
             }
 
         ]
@@ -175,9 +595,7 @@ const posts = {
 };
 
 
-/* ==========================================
-   CURRENT POST
-========================================== */
+/* CURRENT POST */
 
 let currentPost = "level1";
 
@@ -186,27 +604,26 @@ let currentPost = "level1";
    SELECT POST
 ========================================== */
 
-function selectPost(postKey, button) {
+function selectPost(postKey, button){
 
     currentPost = postKey;
 
     document
         .querySelectorAll(".post-btn")
-        .forEach(btn => {
-            btn.classList.remove("active");
-        });
+        .forEach(btn => btn.classList.remove("active"));
 
     button.classList.add("active");
 
     renderCalculator();
+
 }
 
 
 /* ==========================================
-   RENDER ONLY REQUIRED QUALIFICATIONS
+   RENDER ONLY REQUIRED FIELDS
 ========================================== */
 
-function renderCalculator() {
+function renderCalculator(){
 
     const post = posts[currentPost];
 
@@ -216,10 +633,12 @@ function renderCalculator() {
     document.getElementById("postSubtitle").textContent =
         post.subtitle;
 
+
     const inputGrid =
         document.getElementById("inputGrid");
 
     inputGrid.innerHTML = "";
+
 
     post.fields.forEach(field => {
 
@@ -251,7 +670,9 @@ function renderCalculator() {
 
     });
 
+
     calculate();
+
 }
 
 
@@ -259,13 +680,14 @@ function renderCalculator() {
    CALCULATE MERIT
 ========================================== */
 
-function calculate() {
+function calculate(){
 
     const post = posts[currentPost];
 
     let total = 0;
 
     let tableHTML = "";
+
 
     post.fields.forEach(field => {
 
@@ -275,13 +697,22 @@ function calculate() {
         let percentage =
             parseFloat(input?.value) || 0;
 
-        percentage =
-            Math.max(0, Math.min(100, percentage));
+
+        /* Keep percentage between 0-100 */
+
+        if(percentage < 0)
+            percentage = 0;
+
+        if(percentage > 100)
+            percentage = 100;
+
 
         const marks =
             (percentage * field.weight) / 100;
 
+
         total += marks;
+
 
         tableHTML += `
 
@@ -322,8 +753,10 @@ function calculate() {
     document.getElementById("resultBody")
         .innerHTML = tableHTML;
 
+
     document.getElementById("finalScore")
         .textContent = total.toFixed(2);
+
 }
 
 
@@ -331,7 +764,7 @@ function calculate() {
    RESET
 ========================================== */
 
-function resetCalculator() {
+function resetCalculator(){
 
     const post = posts[currentPost];
 
@@ -340,20 +773,22 @@ function resetCalculator() {
         const input =
             document.getElementById(field.id);
 
-        if (input) {
+        if(input){
             input.value = "";
         }
 
     });
 
     calculate();
+
 }
 
 
-/* ==========================================
-   INITIAL LOAD
-========================================== */
+/* INITIAL LOAD */
 
 renderCalculator();
 
 </script>
+
+</body>
+</html>
