@@ -1,5 +1,8 @@
 // Firebase App
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
+import {
+  initializeApp
+} from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
+
 
 // Firestore
 import {
@@ -14,8 +17,12 @@ import {
   where,
   updateDoc,
   doc,
-  onSnapshot
+  onSnapshot,
+  getDoc,
+  setDoc,
+  increment
 } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
+
 
 // Firebase Config
 const firebaseConfig = {
@@ -27,11 +34,14 @@ const firebaseConfig = {
     appId: "1:382920239080:web:1d739b45c3d5e011d0e65d"
 };
 
+
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
 
+
 // Firestore Database
 const db = getFirestore(app);
+
 
 // Export
 export {
@@ -46,5 +56,8 @@ export {
   where,
   updateDoc,
   doc,
-  onSnapshot
+  onSnapshot,
+  getDoc,
+  setDoc,
+  increment
 };
