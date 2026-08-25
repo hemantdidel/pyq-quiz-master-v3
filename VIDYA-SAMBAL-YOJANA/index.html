@@ -451,11 +451,21 @@ body{
 
 <script>
 
+<script>
+
 /* ==========================================
-   VIDYA SAMBAL POSTS & WEIGHTAGE
+   VIDYA SAMBAL YOJANA
+   POST-WISE WEIGHTAGE
 ========================================== */
 
 const posts = {
+
+    /* ==============================
+       LEVEL 1
+       10th 30%
+       12th 40%
+       BSTC 30%
+    ============================== */
 
     level1: {
 
@@ -466,27 +476,35 @@ const posts = {
         fields: [
 
             {
-                id:"tenth",
-                name:"कक्षा 10वीं",
-                weight:30
+                id: "tenth",
+                name: "कक्षा 10वीं",
+                weight: 30
             },
 
             {
-                id:"twelfth",
-                name:"कक्षा 12वीं",
-                weight:40
+                id: "twelfth",
+                name: "कक्षा 12वीं",
+                weight: 40
             },
 
             {
-                id:"bed",
-                name:"B.Ed. / प्रशैक्षणिक योग्यता",
-                weight:30
+                id: "bstc",
+                name: "BSTC / D.El.Ed.",
+                weight: 30
             }
 
         ]
 
     },
 
+
+    /* ==============================
+       LEVEL 2
+       10th 20%
+       12th 20%
+       Graduation 30%
+       B.Ed. 30%
+    ============================== */
 
     level2: {
 
@@ -497,33 +515,41 @@ const posts = {
         fields: [
 
             {
-                id:"tenth",
-                name:"कक्षा 10वीं",
-                weight:20
+                id: "tenth",
+                name: "कक्षा 10वीं",
+                weight: 20
             },
 
             {
-                id:"twelfth",
-                name:"कक्षा 12वीं",
-                weight:20
+                id: "twelfth",
+                name: "कक्षा 12वीं",
+                weight: 20
             },
 
             {
-                id:"graduation",
-                name:"स्नातक",
-                weight:30
+                id: "graduation",
+                name: "स्नातक",
+                weight: 30
             },
 
             {
-                id:"bed",
-                name:"B.Ed. / प्रशैक्षणिक योग्यता",
-                weight:30
+                id: "bed",
+                name: "B.Ed.",
+                weight: 30
             }
 
         ]
 
     },
 
+
+    /* ==============================
+       SENIOR TEACHER
+       10th 10%
+       12th 10%
+       Graduation 50%
+       B.Ed. 30%
+    ============================== */
 
     senior: {
 
@@ -534,33 +560,40 @@ const posts = {
         fields: [
 
             {
-                id:"tenth",
-                name:"कक्षा 10वीं",
-                weight:10
+                id: "tenth",
+                name: "कक्षा 10वीं",
+                weight: 10
             },
 
             {
-                id:"twelfth",
-                name:"कक्षा 12वीं",
-                weight:10
+                id: "twelfth",
+                name: "कक्षा 12वीं",
+                weight: 10
             },
 
             {
-                id:"graduation",
-                name:"स्नातक",
-                weight:50
+                id: "graduation",
+                name: "स्नातक",
+                weight: 50
             },
 
             {
-                id:"bed",
-                name:"B.Ed. / प्रशैक्षणिक योग्यता",
-                weight:30
+                id: "bed",
+                name: "B.Ed.",
+                weight: 30
             }
 
         ]
 
     },
 
+
+    /* ==============================
+       LECTURER
+       Graduation 20%
+       Post Graduation 50%
+       B.Ed. 30%
+    ============================== */
 
     lecturer: {
 
@@ -571,21 +604,21 @@ const posts = {
         fields: [
 
             {
-                id:"graduation",
-                name:"स्नातक",
-                weight:20
+                id: "graduation",
+                name: "स्नातक",
+                weight: 20
             },
 
             {
-                id:"postgraduation",
-                name:"अधिस्नातक",
-                weight:50
+                id: "postgraduation",
+                name: "अधिस्नातक",
+                weight: 50
             },
 
             {
-                id:"bed",
-                name:"B.Ed. / प्रशैक्षणिक योग्यता",
-                weight:30
+                id: "bed",
+                name: "B.Ed.",
+                weight: 30
             }
 
         ]
@@ -595,7 +628,9 @@ const posts = {
 };
 
 
-/* CURRENT POST */
+/* ==========================================
+   CURRENT POST
+========================================== */
 
 let currentPost = "level1";
 
@@ -604,26 +639,27 @@ let currentPost = "level1";
    SELECT POST
 ========================================== */
 
-function selectPost(postKey, button){
+function selectPost(postKey, button) {
 
     currentPost = postKey;
 
     document
         .querySelectorAll(".post-btn")
-        .forEach(btn => btn.classList.remove("active"));
+        .forEach(btn => {
+            btn.classList.remove("active");
+        });
 
     button.classList.add("active");
 
     renderCalculator();
-
 }
 
 
 /* ==========================================
-   RENDER ONLY REQUIRED FIELDS
+   RENDER ONLY REQUIRED QUALIFICATIONS
 ========================================== */
 
-function renderCalculator(){
+function renderCalculator() {
 
     const post = posts[currentPost];
 
@@ -633,12 +669,10 @@ function renderCalculator(){
     document.getElementById("postSubtitle").textContent =
         post.subtitle;
 
-
     const inputGrid =
         document.getElementById("inputGrid");
 
     inputGrid.innerHTML = "";
-
 
     post.fields.forEach(field => {
 
@@ -670,9 +704,7 @@ function renderCalculator(){
 
     });
 
-
     calculate();
-
 }
 
 
@@ -680,14 +712,13 @@ function renderCalculator(){
    CALCULATE MERIT
 ========================================== */
 
-function calculate(){
+function calculate() {
 
     const post = posts[currentPost];
 
     let total = 0;
 
     let tableHTML = "";
-
 
     post.fields.forEach(field => {
 
@@ -697,22 +728,13 @@ function calculate(){
         let percentage =
             parseFloat(input?.value) || 0;
 
-
-        /* Keep percentage between 0-100 */
-
-        if(percentage < 0)
-            percentage = 0;
-
-        if(percentage > 100)
-            percentage = 100;
-
+        percentage =
+            Math.max(0, Math.min(100, percentage));
 
         const marks =
             (percentage * field.weight) / 100;
 
-
         total += marks;
-
 
         tableHTML += `
 
@@ -753,10 +775,8 @@ function calculate(){
     document.getElementById("resultBody")
         .innerHTML = tableHTML;
 
-
     document.getElementById("finalScore")
         .textContent = total.toFixed(2);
-
 }
 
 
@@ -764,7 +784,7 @@ function calculate(){
    RESET
 ========================================== */
 
-function resetCalculator(){
+function resetCalculator() {
 
     const post = posts[currentPost];
 
@@ -773,18 +793,19 @@ function resetCalculator(){
         const input =
             document.getElementById(field.id);
 
-        if(input){
+        if (input) {
             input.value = "";
         }
 
     });
 
     calculate();
-
 }
 
 
-/* INITIAL LOAD */
+/* ==========================================
+   INITIAL LOAD
+========================================== */
 
 renderCalculator();
 
