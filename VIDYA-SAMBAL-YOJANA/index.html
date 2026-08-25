@@ -1,0 +1,359 @@
+<script>
+
+/* ==========================================
+   VIDYA SAMBAL YOJANA
+   POST-WISE WEIGHTAGE
+========================================== */
+
+const posts = {
+
+    /* ==============================
+       LEVEL 1
+       10th 30%
+       12th 40%
+       BSTC 30%
+    ============================== */
+
+    level1: {
+
+        title: "अध्यापक Level-1",
+
+        subtitle: "Level-1 के लिए लागू योग्यताएँ",
+
+        fields: [
+
+            {
+                id: "tenth",
+                name: "कक्षा 10वीं",
+                weight: 30
+            },
+
+            {
+                id: "twelfth",
+                name: "कक्षा 12वीं",
+                weight: 40
+            },
+
+            {
+                id: "bstc",
+                name: "BSTC / D.El.Ed.",
+                weight: 30
+            }
+
+        ]
+
+    },
+
+
+    /* ==============================
+       LEVEL 2
+       10th 20%
+       12th 20%
+       Graduation 30%
+       B.Ed. 30%
+    ============================== */
+
+    level2: {
+
+        title: "अध्यापक Level-2",
+
+        subtitle: "Level-2 के लिए लागू योग्यताएँ",
+
+        fields: [
+
+            {
+                id: "tenth",
+                name: "कक्षा 10वीं",
+                weight: 20
+            },
+
+            {
+                id: "twelfth",
+                name: "कक्षा 12वीं",
+                weight: 20
+            },
+
+            {
+                id: "graduation",
+                name: "स्नातक",
+                weight: 30
+            },
+
+            {
+                id: "bed",
+                name: "B.Ed.",
+                weight: 30
+            }
+
+        ]
+
+    },
+
+
+    /* ==============================
+       SENIOR TEACHER
+       10th 10%
+       12th 10%
+       Graduation 50%
+       B.Ed. 30%
+    ============================== */
+
+    senior: {
+
+        title: "वरिष्ठ अध्यापक",
+
+        subtitle: "वरिष्ठ अध्यापक के लिए लागू योग्यताएँ",
+
+        fields: [
+
+            {
+                id: "tenth",
+                name: "कक्षा 10वीं",
+                weight: 10
+            },
+
+            {
+                id: "twelfth",
+                name: "कक्षा 12वीं",
+                weight: 10
+            },
+
+            {
+                id: "graduation",
+                name: "स्नातक",
+                weight: 50
+            },
+
+            {
+                id: "bed",
+                name: "B.Ed.",
+                weight: 30
+            }
+
+        ]
+
+    },
+
+
+    /* ==============================
+       LECTURER
+       Graduation 20%
+       Post Graduation 50%
+       B.Ed. 30%
+    ============================== */
+
+    lecturer: {
+
+        title: "व्याख्याता",
+
+        subtitle: "व्याख्याता के लिए लागू योग्यताएँ",
+
+        fields: [
+
+            {
+                id: "graduation",
+                name: "स्नातक",
+                weight: 20
+            },
+
+            {
+                id: "postgraduation",
+                name: "अधिस्नातक",
+                weight: 50
+            },
+
+            {
+                id: "bed",
+                name: "B.Ed.",
+                weight: 30
+            }
+
+        ]
+
+    }
+
+};
+
+
+/* ==========================================
+   CURRENT POST
+========================================== */
+
+let currentPost = "level1";
+
+
+/* ==========================================
+   SELECT POST
+========================================== */
+
+function selectPost(postKey, button) {
+
+    currentPost = postKey;
+
+    document
+        .querySelectorAll(".post-btn")
+        .forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+    button.classList.add("active");
+
+    renderCalculator();
+}
+
+
+/* ==========================================
+   RENDER ONLY REQUIRED QUALIFICATIONS
+========================================== */
+
+function renderCalculator() {
+
+    const post = posts[currentPost];
+
+    document.getElementById("postTitle").textContent =
+        post.title;
+
+    document.getElementById("postSubtitle").textContent =
+        post.subtitle;
+
+    const inputGrid =
+        document.getElementById("inputGrid");
+
+    inputGrid.innerHTML = "";
+
+    post.fields.forEach(field => {
+
+        inputGrid.innerHTML += `
+
+            <div class="input-box">
+
+                <label>
+                    ${field.name}
+                </label>
+
+                <small>
+                    अंकभार: ${field.weight}%
+                </small>
+
+                <input
+                    type="number"
+                    id="${field.id}"
+                    min="0"
+                    max="100"
+                    step="0.01"
+                    placeholder="प्रतिशत दर्ज करें"
+                    oninput="calculate()"
+                >
+
+            </div>
+
+        `;
+
+    });
+
+    calculate();
+}
+
+
+/* ==========================================
+   CALCULATE MERIT
+========================================== */
+
+function calculate() {
+
+    const post = posts[currentPost];
+
+    let total = 0;
+
+    let tableHTML = "";
+
+    post.fields.forEach(field => {
+
+        const input =
+            document.getElementById(field.id);
+
+        let percentage =
+            parseFloat(input?.value) || 0;
+
+        percentage =
+            Math.max(0, Math.min(100, percentage));
+
+        const marks =
+            (percentage * field.weight) / 100;
+
+        total += marks;
+
+        tableHTML += `
+
+            <tr>
+
+                <td>${field.name}</td>
+
+                <td>${percentage.toFixed(2)}%</td>
+
+                <td>${field.weight}%</td>
+
+                <td>${marks.toFixed(2)}</td>
+
+            </tr>
+
+        `;
+
+    });
+
+
+    tableHTML += `
+
+        <tr>
+
+            <td colspan="3">
+                कुल Merit अंक
+            </td>
+
+            <td>
+                ${total.toFixed(2)}
+            </td>
+
+        </tr>
+
+    `;
+
+
+    document.getElementById("resultBody")
+        .innerHTML = tableHTML;
+
+    document.getElementById("finalScore")
+        .textContent = total.toFixed(2);
+}
+
+
+/* ==========================================
+   RESET
+========================================== */
+
+function resetCalculator() {
+
+    const post = posts[currentPost];
+
+    post.fields.forEach(field => {
+
+        const input =
+            document.getElementById(field.id);
+
+        if (input) {
+            input.value = "";
+        }
+
+    });
+
+    calculate();
+}
+
+
+/* ==========================================
+   INITIAL LOAD
+========================================== */
+
+renderCalculator();
+
+</script>
