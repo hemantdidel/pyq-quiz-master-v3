@@ -1,114 +1,98 @@
 "use strict";
 
-// ==========================
-// DOM
-// ==========================
+const cardContainer = document.getElementById("cardContainer");
+const searchInput = document.getElementById("searchInput");
+const sectionTitle = document.getElementById("sectionTitle");
+const modeTabs = document.querySelectorAll(".mode-tab");
+const themeToggle = document.getElementById("themeToggle");
 
-const categoryContainer =
-document.getElementById("categoryContainer");
+const SOURCES = {
+  exam: { title: "🎯 Rajasthan Government Exams", url: "data/rajasthan/exams.json", prefix: "rajasthan" },
+  subject: { title: "📚 Subject-Wise Test Series", url: "data/subject-wise/exams.json", prefix: "subject-wise" },
+  central: { title: "🇮🇳 Central Government Exams", url: "data/central/exams.json", prefix: "central" }
+};
 
-const searchInput =
-document.getElementById("searchInput");
+let currentMode = "exam";
+const cache = {};
 
-let categories = [];
+// Theme toggle
+const savedTheme = localStorage.getItem("pqm-theme") || "dark";
+document.documentElement.setAttribute("data-theme", savedTheme);
+if (themeToggle) {
+  themeToggle.textContent = savedTheme === "dark" ? "☀️ Light" : "🌙 Dark";
+  themeToggle.addEventListener("click", () => {
+    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    localStorage.setItem("pqm-theme", next);
+    themeToggle.textContent = next === "dark" ? "☀️ Light" : "🌙 Dark";
+  });
+}
 
-// ==========================
-// Load Categories
-// ==========================
+async function loadMode(mode) {
+  currentMode = mode;
+  const meta = SOURCES[mode];
+  sectionTitle.textContent = meta.title;
 
-fetch("data/categories.json")
-
-.then(response => {
-
-    if(!response.ok){
-
-        throw new Error("Unable to load categories");
-
+  if (!cache[mode]) {
+    cardContainer.innerHTML = `<div class="card"><h3>Loading...</h3></div>`;
+    try {
+      const res = await fetch(meta.url);
+      if (!res.ok) throw new Error("Failed to load");
+      cache[mode] = await res.json();
+    } catch (e) {
+      cardContainer.innerHTML = `
+        <div class="card">
+          <h3>⚠ Unable to Load</h3>
+          <p>Check if <code>${meta.url}</code> exists.</p>
+        </div>`;
+      return;
     }
+  }
+  renderCards();
+}
 
-    return response.json();
+function renderCards() {
+  const keyword = (searchInput?.value || "").trim().toLowerCase();
+  const list = cache[currentMode] || [];
+  const prefix = SOURCES[currentMode].prefix;
 
-})
+  const filtered = list.filter(item => {
+    const name = (item.name || item.title || "").toLowerCase();
+    const desc = (item.description || "").toLowerCase();
+    return name.includes(keyword) || desc.includes(keyword);
+  });
 
-.then(data => {
+  if (!filtered.length) {
+    cardContainer.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;"><h3>Koi result nahi mila</h3><p>Kisi aur exam ya subject ka naam try karein.</p></div>`;
+    return;
+  }
 
-    categories = data;
+  cardContainer.innerHTML = filtered.map(item => `
+    <a class="card" href="browse.html?path=${prefix}/${item.folder}">
+      <div class="card-top">
+        <div class="card-icon">${item.icon || "📚"}</div>
+        <span class="pill">${item.tag || "PYQ"}</span>
+      </div>
+      <h3>${item.name || item.title}</h3>
+      <p>${item.description || ""}</p>
+      <div class="card-footer">
+        <span>Open Tests</span>
+        <span>→</span>
+      </div>
+    </a>
+  `).join("");
+}
 
-    displayCategories(categories);
-
-})
-
-.catch(() => {
-
-    categoryContainer.innerHTML = `
-
-    <div class="card">
-
-        <h2>⚠ Unable to Load</h2>
-
-        <p>Please refresh the page.</p>
-
-    </div>
-
-    `;
-
+modeTabs.forEach(tab => {
+  tab.addEventListener("click", () => {
+    modeTabs.forEach(t => t.classList.remove("active"));
+    tab.classList.add("active");
+    loadMode(tab.dataset.mode);
+  });
 });
 
-// ==========================
-// Display Categories
-// ==========================
-
-function displayCategories(list){
-
-    let html = "";
-
-    list.forEach(item => {
-
-        html += `
-
-        <div class="card">
-
-            <h2>${item.icon || "📚"} ${item.title}</h2>
-
-            <p>${item.description}</p>
-
-            <a
-            class="btn"
-            href="browse.html?path=${item.folder}">
-
-            Explore
-
-            </a>
-
-        </div>
-
-        `;
-
-    });
-
-    categoryContainer.innerHTML = html;
-
+if (searchInput) {
+  searchInput.addEventListener("input", renderCards);
 }
 
-// ==========================
-// Search
-// ==========================
-
-if(searchInput){
-
-    searchInput.addEventListener("input", () => {
-
-        const keyword =
-        searchInput.value.trim().toLowerCase();
-
-        const filtered = categories.filter(item =>
-
-            item.title.toLowerCase().includes(keyword)
-
-        );
-
-        displayCategories(filtered);
-
-    });
-
-}
+loadMode("exam");
