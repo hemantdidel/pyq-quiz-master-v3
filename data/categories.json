@@ -1,14 +1,16 @@
 [
   {
-    "title": "Central Government",
-    "icon": "🇮🇳",
-    "folder": "central",
-    "description": "Railway, SSC, Bank, Defence and more."
-  },
-  {
     "title": "Rajasthan Government",
     "icon": "🏰",
     "folder": "rajasthan",
-    "description": "CET, REET, Patwari, LDC, SI and more."
+    "tag": "State Exams",
+    "description": "Librarian Gr-III, CET, REET, Patwari, LDC, SI, RAS, VDO aur Police Constable."
+  },
+  {
+    "title": "Central Government",
+    "icon": "🇮🇳",
+    "folder": "central",
+    "tag": "All India",
+    "description": "Railway, SSC, Banking, Defence aur anya kendriya parikshaon ke PYQs."
   }
 ]
