@@ -1,92 +1,68 @@
 "use strict";
 
-const result =
-JSON.parse(localStorage.getItem("quiz_result"));
+/* ===========================
+   THEME SYNC
+=========================== */
+const themeToggle = document.getElementById("themeToggle");
+const savedTheme = localStorage.getItem("pqm-theme") || "dark";
+document.documentElement.setAttribute("data-theme", savedTheme);
 
-if(!result){
-
-window.location.href="index.html";
-
+if (themeToggle) {
+  themeToggle.textContent = savedTheme === "dark" ? "☀️ Light" : "🌙 Dark";
+  themeToggle.addEventListener("click", () => {
+    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    localStorage.setItem("pqm-theme", next);
+    themeToggle.textContent = next === "dark" ? "☀️ Light" : "🌙 Dark";
+  });
 }
 
-// ===========================
-// RESULT
-// ===========================
+/* ===========================
+   LOAD RESULT
+=========================== */
+const result = JSON.parse(localStorage.getItem("quiz_result"));
 
-const total=result.total;
+if (!result) {
+  window.location.href = "index.html";
+} else {
+  const total = result.total;
+  const score = result.score;
+  const attempted = result.attempted;
+  const correct = score;
+  const wrong = attempted - correct;
+  const unattempted = total - attempted;
+  const percentage = total ? ((score / total) * 100).toFixed(1) : "0.0";
 
-const score=result.score;
+  document.title = "Result | PYQ Quiz Master";
 
-const attempted=result.attempted;
+  document.getElementById("score").textContent = `${score}/${total}`;
+  document.getElementById("correct").textContent = correct;
+  document.getElementById("wrong").textContent = wrong;
+  document.getElementById("unattempted").textContent = unattempted;
+  document.getElementById("percentage").textContent = percentage + "%";
 
-const correct=score;
+  const playerEl = document.getElementById("playerNameText");
+  if (playerEl && result.playerName) {
+    playerEl.textContent = result.playerName;
+  }
 
-const wrong=attempted-correct;
+  setTimeout(() => {
+    const fill = document.getElementById("progressFill");
+    if (fill) fill.style.width = percentage + "%";
+  }, 150);
+}
 
-const unattempted=total-attempted;
-
-const percentage=
-((score/total)*100).toFixed(1);
-
-// ===========================
-// PAGE TITLE
-// ===========================
-
-document.title=
-"Result | PYQ Quiz Master";
-
-// ===========================
-// SHOW RESULT
-// ===========================
-
-document.getElementById("score").textContent=
-`${score}/${total}`;
-
-document.getElementById("correct").textContent=
-correct;
-
-document.getElementById("wrong").textContent=
-wrong;
-
-document.getElementById("unattempted").textContent=
-unattempted;
-
-document.getElementById("percentage").textContent=
-percentage+"%";
-
-// ===========================
-// PROGRESS
-// ===========================
-
-setTimeout(()=>{
-
-document.getElementById("progressFill")
-.style.width=
-percentage+"%";
-
-},150);
-
-// ===========================
-// BUTTONS
-// ===========================
-
-document.getElementById("reviewBtn")
-.addEventListener("click",()=>{
-
-window.location.href="review.html";
-
+/* ===========================
+   BUTTONS
+=========================== */
+document.getElementById("reviewBtn")?.addEventListener("click", () => {
+  window.location.href = "review.html";
 });
 
-document.getElementById("retryBtn")
-.addEventListener("click",()=>{
-
-history.back();
-
+document.getElementById("retryBtn")?.addEventListener("click", () => {
+  history.back();
 });
 
-document.getElementById("homeBtn")
-.addEventListener("click",()=>{
-
-window.location.href="index.html";
-
+document.getElementById("homeBtn")?.addEventListener("click", () => {
+  window.location.href = "index.html";
 });
