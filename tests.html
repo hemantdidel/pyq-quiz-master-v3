@@ -1,136 +1,73 @@
 <!DOCTYPE html>
-<html lang="hi">
-
+<html lang="hi" data-theme="dark">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practice Tests | PYQ Quiz Master</title>
+  <meta name="description" content="Start free online mock tests and previous year question practice.">
+  <meta name="keywords" content="Mock Test, Practice Test, PYQ">
+  <meta name="author" content="Hemant Didel">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="">
+  <link rel="icon" href="assets/favicon.ico">
 
-<meta charset="UTF-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/theme.css">
 
-<title>Practice Tests | PYQ Quiz Master</title>
-
-<meta
-name="description"
-content="Start free online mock tests and previous year question practice.">
-
-<meta
-name="keywords"
-content="Mock Test, Practice Test, PYQ">
-
-<meta
-name="author"
-content="Hemant Didel">
-
-<meta
-name="robots"
-content="index,follow">
-
-<link
-rel="canonical"
-href="">
-
-<link
-rel="icon"
-href="assets/favicon.ico">
-
-<link
-rel="stylesheet"
-href="css/style.css">
-  
-<!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-5SK4X5JMGX"></script>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-
-gtag('config', 'G-5SK4X5JMGX');
-</script>
-  
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5SK4X5JMGX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-5SK4X5JMGX');
+  </script>
 </head>
-
 <body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-badge">Q</div>
+        <span>PYQ Quiz Master <small style="color:var(--primary)">v3</small></span>
+      </a>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button">☀️ Light</button>
+        <a href="javascript:history.back()" class="icon-btn">⬅ Back</a>
+        <a href="index.html" class="icon-btn">🏠 Home</a>
+      </div>
+    </div>
+  </header>
 
-<header class="header">
+  <main class="container" style="padding-top: 22px;">
+    <nav id="breadcrumb" style="font-size:0.84rem; color:var(--muted); margin-bottom:10px;"></nav>
 
-<div class="logo">
-🎯 PYQ Quiz Master
-</div>
+    <div class="section-head" style="margin-top:0; flex-direction:column; align-items:flex-start; gap:4px;">
+      <h1 id="pageTitle" style="font-size:1.55rem; font-weight:800;">Practice Sets</h1>
+      <p id="pageDescription" style="color:var(--muted); font-size:0.92rem;">Choose a practice set to start your test.</p>
+    </div>
 
-<nav>
+    <div class="search-wrap" style="margin:0 0 22px; max-width:480px;">
+      <span class="search-icon">🔍</span>
+      <input id="searchInput" type="text" placeholder="Test ya paper search karein...">
+    </div>
 
-<a
-href="javascript:history.back()"
-class="btn">
+    <div id="testContainer" class="grid">
+      <div class="card">
+        <h3>Loading...</h3>
+        <p>Please wait...</p>
+      </div>
+    </div>
+  </main>
 
-⬅ Back
+  <footer class="footer">
+    <p><strong>🎯 PYQ Quiz Master</strong> — Practice • Learn • Succeed</p>
+    <p>Made with ❤️ by <strong>HEMANT DIDEL</strong></p>
+    <p>© 2026 PYQ Quiz Master</p>
+  </footer>
 
-</a>
-
-<a
-href="index.html"
-class="btn">
-
-🏠 Home
-
-</a>
-
-</nav>
-
-</header>
-
-<main class="container">
-
-<h1
-id="pageTitle"
-class="title">
-
-Practice Sets
-
-</h1>
-
-<p
-id="pageDescription">
-
-Choose a practice set to start your test.
-
-</p>
-
-<div
-id="testContainer"
-class="grid">
-
-<div class="card">
-
-<h3>Loading...</h3>
-
-<p>Please wait...</p>
-
-</div>
-
-</div>
-
-</main>
-
-<footer class="footer">
-
-<p>
-
-Made with ❤️ by
-<strong>Hemant Didel</strong>
-
-</p>
-
-<p>
-
-© 2026 PYQ Quiz Master
-
-</p>
-
-</footer>
-
-<script src="js/tests.js"></script>
-
+  <script src="js/tests.js"></script>
 </body>
-
 </html>
