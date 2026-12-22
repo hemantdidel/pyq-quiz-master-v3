@@ -1,197 +1,178 @@
 <!DOCTYPE html>
-<html lang="hi">
-
+<html lang="hi" data-theme="dark">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Review Answers | PYQ Quiz Master</title>
+  <meta name="description" content="Review all correct, wrong and skipped answers with explanations.">
+  <meta name="keywords" content="Quiz Review, Answer Review">
+  <meta name="author" content="Hemant Didel">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="canonical" href="">
+  <link rel="icon" href="assets/favicon.ico">
 
-<meta charset="UTF-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-<meta
-name="viewport"
-content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/theme.css">
 
-<title>Review Answers | PYQ Quiz Master</title>
+  <style>
+    .review-main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 16px 56px;
+    }
+    .review-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .review-head h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .filter-pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+    .filter-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .reviewCard {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .reviewCard.correct-card { border-left-color: var(--success); }
+    .reviewCard.wrong-card { border-left-color: #ef4444; }
+    .reviewCard.skip-card { border-left-color: var(--amber); }
+    .reviewCard h3 {
+      font-size: 1.04rem;
+      font-weight: 600;
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+    .reviewCard .option {
+      padding: 11px 14px;
+      margin: 8px 0;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: 11px;
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+    .reviewCard .option.correct {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: var(--success);
+      font-weight: 600;
+    }
+    .reviewCard .option.wrong {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: #ef4444;
+    }
+    .status {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .correctStatus { background: rgba(16, 185, 129, 0.18); color: var(--success); }
+    .wrongStatus { background: rgba(239, 68, 68, 0.18); color: #ef4444; }
+    .skipStatus { background: rgba(245, 158, 11, 0.18); color: var(--amber); }
+    .explanation {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .back-wrap {
+      text-align: center;
+      margin-top: 28px;
+    }
+    .btn-back {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+  </style>
 
-<meta
-name="description"
-content="Review all correct, wrong and skipped answers with explanations.">
-
-<meta
-name="keywords"
-content="Quiz Review, Answer Review">
-
-<meta
-name="author"
-content="Hemant Didel">
-
-<meta
-name="robots"
-content="noindex,nofollow">
-
-<link
-rel="canonical"
-href="">
-
-<link
-rel="icon"
-href="assets/favicon.ico">
-
-<link
-rel="stylesheet"
-href="css/style.css">
-
-<style>
-
-.review-container{
-max-width:900px;
-margin:30px auto;
-padding:20px;
-}
-
-.reviewCard{
-background:#fff;
-padding:20px;
-margin-bottom:20px;
-border-radius:12px;
-box-shadow:0 2px 10px rgba(0,0,0,.08);
-border-left:5px solid #ddd;
-}
-
-.reviewCard.correct-card{
-border-left-color:#22c55e;
-}
-
-.reviewCard.wrong-card{
-border-left-color:#ef4444;
-}
-
-.reviewCard.skip-card{
-border-left-color:#f59e0b;
-}
-
-.reviewCard h3{
-margin-bottom:15px;
-}
-
-.reviewCard .option{
-padding:10px 15px;
-margin:8px 0;
-border:1px solid #ddd;
-border-radius:8px;
-}
-
-.reviewCard .option.correct{
-background:#dcfce7;
-border-color:#22c55e;
-}
-
-.reviewCard .option.wrong{
-background:#fee2e2;
-border-color:#ef4444;
-}
-
-.status{
-display:inline-block;
-padding:5px 12px;
-border-radius:20px;
-font-size:13px;
-font-weight:bold;
-margin-bottom:12px;
-}
-
-.correctStatus{
-background:#22c55e;
-color:#fff;
-}
-
-.wrongStatus{
-background:#ef4444;
-color:#fff;
-}
-
-.skipStatus{
-background:#f59e0b;
-color:#fff;
-}
-
-.explanation{
-margin-top:15px;
-padding:12px;
-background:#eff6ff;
-border-left:4px solid #2563eb;
-border-radius:8px;
-}
-
-.back-btn{
-display:block;
-width:220px;
-margin:35px auto;
-text-align:center;
-}
-
-</style>
-  
-<!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-5SK4X5JMGX"></script>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-
-gtag('config', 'G-5SK4X5JMGX');
-</script>
-  
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5SK4X5JMGX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-5SK4X5JMGX');
+  </script>
 </head>
-
 <body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-badge">Q</div>
+        <span>PYQ Quiz Master <small style="color:var(--primary)">v3</small></span>
+      </a>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button">☀️ Light</button>
+        <a href="result.html" class="icon-btn">⬅ Back</a>
+      </div>
+    </div>
+  </header>
 
-<header class="header">
+  <main class="review-main">
+    <div class="review-head">
+      <h1>📝 Answer Review</h1>
+    </div>
 
-<div class="logo">
+    <div class="filter-pills">
+      <button class="filter-pill active" data-filter="all" type="button">All</button>
+      <button class="filter-pill" data-filter="correct" type="button">✅ Correct</button>
+      <button class="filter-pill" data-filter="wrong" type="button">❌ Wrong</button>
+      <button class="filter-pill" data-filter="skip" type="button">⏭ Skipped</button>
+    </div>
 
-🎯 PYQ Quiz Master
+    <div id="reviewContainer">
+      <div class="card">Loading Review...</div>
+    </div>
 
-</div>
+    <div class="back-wrap">
+      <a href="result.html" class="btn-back">⬅ Back to Result</a>
+    </div>
+  </main>
 
-<a
-href="result.html"
-class="btn">
-
-⬅ Back
-
-</a>
-
-</header>
-
-<main class="review-container">
-
-<h1 class="title">
-
-📝 Answer Review
-
-</h1>
-
-<div id="reviewContainer">
-
-<div class="card">
-
-Loading Review...
-
-</div>
-
-</div>
-
-<a
-href="result.html"
-class="btn back-btn">
-
-⬅ Back to Result
-
-</a>
-
-</main>
-
-<script src="js/review.js"></script>
-
+  <script src="js/review.js"></script>
 </body>
-
 </html>
