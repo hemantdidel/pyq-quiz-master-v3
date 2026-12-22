@@ -1,183 +1,86 @@
 <!DOCTYPE html>
-<html lang="hi">
-
+<html lang="hi" data-theme="dark">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Quiz | PYQ Quiz Master</title>
+  <meta name="description" content="Attempt free online quiz with timer, instant result and review.">
+  <meta name="keywords" content="Quiz, Online Test, PYQ Quiz">
+  <meta name="author" content="Hemant Didel">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="">
+  <link rel="icon" href="assets/favicon.ico">
 
-<meta charset="UTF-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/quiz.css">
 
-<title>Online Quiz | PYQ Quiz Master</title>
-
-<meta
-name="description"
-content="Attempt free online quiz with timer, instant result and review.">
-
-<meta
-name="keywords"
-content="Quiz, Online Test, PYQ Quiz">
-
-<meta
-name="author"
-content="Hemant Didel">
-
-<meta
-name="robots"
-content="index,follow">
-
-<link
-rel="canonical"
-href="">
-
-<link
-rel="icon"
-href="assets/favicon.ico">
-
-<link
-rel="stylesheet"
-href="css/style.css">
-
-<link
-rel="stylesheet"
-href="css/quiz.css">
-  
-<!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-5SK4X5JMGX"></script>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-
-gtag('config', 'G-5SK4X5JMGX');
-</script>
-  
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5SK4X5JMGX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-5SK4X5JMGX');
+  </script>
 </head>
-
 <body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-badge">Q</div>
+        <span>PYQ Quiz Master <small style="color:var(--primary)">v3</small></span>
+      </a>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button">☀️ Light</button>
+        <a href="index.html" class="icon-btn">🏠 Home</a>
+      </div>
+    </div>
+  </header>
 
-<header class="header quiz-header">
+  <div id="nameModal" class="name-modal">
+    <div class="name-card">
+      <h2>🎯 PYQ Quiz Master</h2>
+      <p>Test शुरू करने से पहले अपना नाम दर्ज करें</p>
+      <input type="text" id="studentNameInput" placeholder="अपना नाम लिखें (Enter Your Name)" maxlength="25">
+      <button id="startQuizBtn" class="btn-primary" type="button">🚀 Start Test</button>
+    </div>
+  </div>
 
-<div class="logo">
-🎯 PYQ Quiz Master
-</div>
+  <main class="quiz-main" id="quizContainer" style="display:none;">
+    <div class="quiz-top-card">
+      <div class="quiz-top-row">
+        <h2 id="quizTitle">Loading Test...</h2>
+        <div id="timer">⏱ 00:00</div>
+      </div>
+      <div class="progress">
+        <div id="progressBar"></div>
+      </div>
+      <div class="quiz-sub-row">
+        <span id="questionNumber">Question 1 / 20</span>
+        <button id="paletteToggle" type="button">📋 Questions</button>
+      </div>
+    </div>
 
-<a
-href="index.html"
-class="btn">
-🏠 Home
-</a>
+    <div id="palette"></div>
 
-</header>
+    <div class="q-card">
+      <div id="questionBox">Loading Question...</div>
+      <div id="optionsBox"></div>
+    </div>
 
-<div
-id="nameModal"
-class="name-modal">
+    <div class="quiz-bottom-bar">
+      <div class="quiz-bottom-inner">
+        <button id="prevBtn" class="nav-btn" type="button">⬅ Previous</button>
+        <button id="submitBtn" class="nav-btn submit" type="button">🚩 Submit</button>
+        <button id="nextBtn" class="nav-btn next" type="button">Next ➡</button>
+      </div>
+    </div>
+  </main>
 
-<div class="name-card">
-
-<h2>🎯 PYQ Quiz Master</h2>
-
-<p>
-
-Test शुरू करने से पहले अपना नाम दर्ज करें
-
-</p>
-
-<input
-type="text"
-id="studentNameInput"
-placeholder="Enter Your Name"
-maxlength="25">
-
-<button id="startQuizBtn">
-
-🚀 Start Test
-
-</button>
-
-</div>
-
-</div>
-
-<main
-class="quiz-container"
-id="quizContainer"
-style="display:none;">
-
-<div class="quiz-top">
-
-<h2 id="quizTitle">
-
-Loading Test...
-
-</h2>
-
-<div id="timer">
-
-⏱ 00:00
-
-</div>
-
-</div>
-
-<div class="progress">
-
-<div id="progressBar"></div>
-
-</div>
-
-<div id="questionNumber">
-
-Question 1 / 20
-
-</div>
-
-<div id="questionBox">
-
-Loading Question...
-
-</div>
-
-<div id="optionsBox">
-
-</div>
-
-<div class="navigation">
-
-<button id="prevBtn">
-
-⬅ Previous
-
-</button>
-
-<button id="nextBtn">
-
-Next ➡
-
-</button>
-
-</div>
-
-<button id="paletteToggle">
-
-📋 Questions
-
-</button>
-
-<div id="palette">
-
-</div>
-
-<button id="submitBtn">
-
-🚩 Submit Test
-
-</button>
-
-</main>
-
-<script src="js/quiz.js"></script>
-
+  <script src="js/quiz.js"></script>
 </body>
-
 </html>
