@@ -1,56 +1,72 @@
 [
   {
-    "name": "Current Affairs",
-    "icon": "📰",
-    "description": "Daily, Monthly & Yearly Current Affairs MCQ Practice",
-    "folder": "current"
+    "name": "Librarian Grade-III",
+    "icon": "📘",
+    "tag": "Special",
+    "description": "Library Science + Rajasthan GK verified PYQs & mock tests",
+    "folder": "librarian"
   },
   {
-    "name": "CET",
+    "name": "CET (12th & Grad)",
     "icon": "🎯",
-    "description": "Common Eligibility Test",
+    "tag": "Trending",
+    "description": "Common Eligibility Test — RSSB previous papers",
     "folder": "cet"
   },
   {
     "name": "REET",
     "icon": "🍎",
-    "description": "Teacher Eligibility Test",
+    "tag": "Popular",
+    "description": "Rajasthan Teacher Eligibility Test (Level 1 & 2)",
     "folder": "reet"
   },
   {
     "name": "RAS",
     "icon": "👮",
-    "description": "Rajasthan Administrative Service",
+    "tag": "Pre",
+    "description": "Rajasthan Administrative Service Prelims PYQs",
     "folder": "ras"
   },
   {
     "name": "SI",
     "icon": "🚔",
-    "description": "Sub Inspector",
+    "tag": "Mock",
+    "description": "Rajasthan Police Sub Inspector",
     "folder": "si"
   },
   {
     "name": "Constable",
     "icon": "🛡️",
-    "description": "Police Constable",
+    "tag": "PYQ",
+    "description": "Rajasthan Police Constable Recruitment",
     "folder": "constable"
   },
   {
     "name": "VDO",
     "icon": "🏡",
-    "description": "Village Development Officer",
+    "tag": "PYQ",
+    "description": "Village Development Officer (Gram Vikas Adhikari)",
     "folder": "vdo"
   },
   {
     "name": "LDC",
-    "icon": "📄",
-    "description": "Lower Division Clerk",
+    "icon": "⌨️",
+    "tag": "Updated",
+    "description": "Lower Division Clerk (RSSB LDC)",
     "folder": "ldc"
   },
   {
     "name": "Patwari",
     "icon": "🌾",
-    "description": "Patwari Recruitment",
+    "tag": "Popular",
+    "description": "Rajasthan Patwari Recruitment",
     "folder": "patwari"
+  },
+  {
+    "name": "Current Affairs",
+    "icon": "📰",
+    "tag": "Daily",
+    "description": "Daily, Monthly & Yearly Rajasthan Current Affairs MCQs",
+    "folder": "current"
   }
 ]
