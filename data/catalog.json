@@ -1,0 +1,247 @@
+{
+  "siteName": "PYQ Quiz Master",
+  "version": "v4",
+  "items": [
+    {
+      "id": "cet-grad",
+      "group": "rajasthan",
+      "title": "Rajasthan CET (Graduation)",
+      "subtitle": "RSSB Previous Year Papers & Mock Sets",
+      "icon": "🎯",
+      "tag": "Trending",
+      "thumbnail": "assets/thumbs/cet.webp",
+      "gradient": "linear-gradient(135deg, #1d4ed8 0%, #7c3aed 100%)",
+      "ready": true,
+      "folder": "cet-grad",
+      "overview": "Rajasthan CET Graduation Level ke sabhi pichle papers aur verified PYQs vistrit vyakhya sahit.",
+      "tests": [
+        { "title": "CET Graduation — Set 01", "file": "set01.json", "questions": 50, "time": 45, "tag": "PYQ" },
+        { "title": "CET Graduation — Set 02", "file": "set02.json", "questions": 50, "time": 45, "tag": "PYQ" }
+      ]
+    },
+    {
+      "id": "cet-12th",
+      "group": "rajasthan",
+      "title": "Rajasthan CET (12th Level)",
+      "subtitle": "Senior Secondary PYQ Practice",
+      "icon": "🎓",
+      "tag": "Live",
+      "thumbnail": "assets/thumbs/cet-12th.webp",
+      "gradient": "linear-gradient(135deg, #0f766e 0%, #2563eb 100%)",
+      "ready": true,
+      "folder": "cet-12th",
+      "overview": "Rajasthan CET Senior Secondary (12th Level) ke mahatvapurna prashnon ka abhyas set.",
+      "tests": [
+        { "title": "CET 12th Level — Set 02", "file": "set02.json", "questions": 50, "time": 45, "tag": "PYQ" }
+      ]
+    },
+    {
+      "id": "raj-current",
+      "group": "rajasthan",
+      "title": "Rajasthan Current Affairs",
+      "subtitle": "Monthly & Yearly MCQ Sets",
+      "icon": "📰",
+      "tag": "Popular",
+      "thumbnail": "assets/thumbs/current.webp",
+      "gradient": "linear-gradient(135deg, #ea580c 0%, #e11d48 100%)",
+      "ready": true,
+      "folder": "raj-current",
+      "overview": "Rajasthan ke sabhi sarkari exams ke liye samayiki (Current Affairs) ke 5 full practice sets.",
+      "tests": [
+        { "title": "Current Affairs — Set 01", "file": "set01.json", "questions": 50, "time": 35, "tag": "Live" },
+        { "title": "Current Affairs — Set 02", "file": "set02.json", "questions": 50, "time": 35, "tag": "Live" },
+        { "title": "Current Affairs — Set 03", "file": "set03.json", "questions": 50, "time": 35, "tag": "Live" },
+        { "title": "Current Affairs — Set 04", "file": "set04.json", "questions": 50, "time": 35, "tag": "Live" },
+        { "title": "Current Affairs — Set 05", "file": "set05.json", "questions": 50, "time": 35, "tag": "New" }
+      ]
+    },
+    {
+      "id": "raj-history",
+      "group": "subject",
+      "title": "Rajasthan History",
+      "subtitle": "Ancient History & Dynasties PYQs",
+      "icon": "🏰",
+      "tag": "Special",
+      "thumbnail": "assets/thumbs/raj-history.webp",
+      "gradient": "linear-gradient(135deg, #9333ea 0%, #ec4899 100%)",
+      "ready": true,
+      "folder": "raj-history",
+      "overview": "Rajasthan ke prachin itihas, sabhyataon aur rajvanshon par aadharit topic-wise PYQs.",
+      "tests": [
+        { "title": "Ancient History — Set 01", "file": "ancient-01.json", "questions": 30, "time": 25, "tag": "Topic" },
+        { "title": "Ancient History — Set 02", "file": "ancient-02.json", "questions": 50, "time": 40, "tag": "Topic" }
+      ]
+    },
+    {
+      "id": "raj-geo",
+      "group": "subject",
+      "title": "Rajasthan Geography",
+      "subtitle": "Districts, Divisions & Physical Features",
+      "icon": "🏜️",
+      "tag": "Live",
+      "thumbnail": "assets/thumbs/raj-geo.webp",
+      "gradient": "linear-gradient(135deg, #059669 0%, #0d9488 100%)",
+      "ready": true,
+      "folder": "raj-geo",
+      "overview": "Rajasthan ka bhugol, jile evam sambhag, jalvayu aur bhautik pradesh ke PYQs.",
+      "tests": [
+        { "title": "Geography — Set 01", "file": "set01.json", "questions": 50, "time": 40, "tag": "PYQ" },
+        { "title": "Geography — Set 02", "file": "set02.json", "questions": 50, "time": 40, "tag": "PYQ" },
+        { "title": "Districts & Divisions — Set 01", "file": "districts-01.json", "questions": 50, "time": 40, "tag": "Topic" }
+      ]
+    },
+    {
+      "id": "raj-art",
+      "group": "subject",
+      "title": "Art & Culture",
+      "subtitle": "Durg, Mele, Tyohar & Lok Devta",
+      "icon": "🎨",
+      "tag": "Live",
+      "thumbnail": "assets/thumbs/raj-art.webp",
+      "gradient": "linear-gradient(135deg, #d97706 0%, #b45309 100%)",
+      "ready": true,
+      "folder": "raj-art",
+      "overview": "Rajasthan ki kala evam sanskriti ke mahatvapurna prashnon ka sangrah.",
+      "tests": [
+        { "title": "Art & Culture — Set 01", "file": "set01.json", "questions": 50, "time": 40, "tag": "PYQ" }
+      ]
+    },
+    {
+      "id": "raj-polity",
+      "group": "subject",
+      "title": "Rajasthan Polity",
+      "subtitle": "Governor, CM, Vidhan Sabha & Panchayati Raj",
+      "icon": "⚖️",
+      "tag": "Live",
+      "thumbnail": "assets/thumbs/raj-polity.webp",
+      "gradient": "linear-gradient(135deg, #334155 0%, #2563eb 100%)",
+      "ready": true,
+      "folder": "raj-polity",
+      "overview": "Rajasthan ki rajvyavastha par aadharit pariksha-upayogi prashn.",
+      "tests": [
+        { "title": "Rajasthan Polity — Set 01", "file": "set01.json", "questions": 50, "time": 40, "tag": "PYQ" }
+      ]
+    },
+    {
+      "id": "computer",
+      "group": "subject",
+      "title": "Computer Awareness",
+      "subtitle": "Hardware, Software, Networking & MS Office",
+      "icon": "💻",
+      "tag": "Scoring",
+      "thumbnail": "assets/thumbs/computer.webp",
+      "gradient": "linear-gradient(135deg, #0284c7 0%, #4f46e5 100%)",
+      "ready": true,
+      "folder": "computer",
+      "overview": "RPSC aur RSSB parikshaon ke liye Computer evam ICT ke sabhi mahatvapurna PYQs.",
+      "tests": [
+        { "title": "Computer Basics — Set 01", "file": "set01.json", "questions": 50, "time": 35, "tag": "PYQ" },
+        { "title": "Computer Basics — Set 02", "file": "set02.json", "questions": 50, "time": 35, "tag": "PYQ" }
+      ]
+    },
+    {
+      "id": "rrb-groupd",
+      "group": "central",
+      "title": "Railway Group D",
+      "subtitle": "RRB Previous Year Questions",
+      "icon": "🚂",
+      "tag": "Trending",
+      "thumbnail": "assets/thumbs/railway.webp",
+      "gradient": "linear-gradient(135deg, #dc2626 0%, #991b1b 100%)",
+      "ready": true,
+      "folder": "rrb-groupd",
+      "overview": "Railway Group D ke pichle saalon ke paper aur model practice sets.",
+      "tests": [
+        { "title": "RRB Group D — Set 01", "file": "set01.json", "questions": 30, "time": 25, "tag": "PYQ" },
+        { "title": "RRB Group D — Set 02", "file": "set02.json", "questions": 50, "time": 40, "tag": "PYQ" }
+      ]
+    },
+    {
+      "id": "ssc-gd",
+      "group": "central",
+      "title": "SSC GD Constable",
+      "subtitle": "SSC Previous Year Sets",
+      "icon": "📋",
+      "tag": "Popular",
+      "thumbnail": "assets/thumbs/ssc.webp",
+      "gradient": "linear-gradient(135deg, #4338ca 0%, #0f172a 100%)",
+      "ready": true,
+      "folder": "ssc-gd",
+      "overview": "SSC GD Constable ke verified PYQs aur practice tests.",
+      "tests": [
+        { "title": "SSC GD — Set 01", "file": "set01.json", "questions": 50, "time": 40, "tag": "PYQ" },
+        { "title": "SSC GD — Set 02", "file": "set02.json", "questions": 50, "time": 40, "tag": "PYQ" }
+      ]
+    },
+    {
+      "id": "librarian",
+      "group": "rajasthan",
+      "title": "RSSB Librarian Grade-III",
+      "subtitle": "Library Science + Rajasthan GK",
+      "icon": "📘",
+      "tag": "Soon",
+      "thumbnail": "",
+      "gradient": "linear-gradient(135deg, #475569 0%, #334155 100%)",
+      "ready": false,
+      "folder": "librarian",
+      "overview": "Jald hi RSSB Librarian Grade-III ke mock tests uplabdh honge.",
+      "tests": []
+    },
+    {
+      "id": "patwari",
+      "group": "rajasthan",
+      "title": "Rajasthan Patwari",
+      "subtitle": "Coming Soon",
+      "icon": "🌾",
+      "tag": "Soon",
+      "thumbnail": "",
+      "gradient": "linear-gradient(135deg, #475569 0%, #334155 100%)",
+      "ready": false,
+      "folder": "patwari",
+      "overview": "Jald aa raha hai...",
+      "tests": []
+    },
+    {
+      "id": "ldc",
+      "group": "rajasthan",
+      "title": "RSMSSB LDC",
+      "subtitle": "Coming Soon",
+      "icon": "⌨️",
+      "tag": "Soon",
+      "thumbnail": "",
+      "gradient": "linear-gradient(135deg, #475569 0%, #334155 100%)",
+      "ready": false,
+      "folder": "ldc",
+      "overview": "Jald aa raha hai...",
+      "tests": []
+    },
+    {
+      "id": "reet",
+      "group": "rajasthan",
+      "title": "REET (Level 1 & 2)",
+      "subtitle": "Coming Soon",
+      "icon": "🍎",
+      "tag": "Soon",
+      "thumbnail": "",
+      "gradient": "linear-gradient(135deg, #475569 0%, #334155 100%)",
+      "ready": false,
+      "folder": "reet",
+      "overview": "Jald aa raha hai...",
+      "tests": []
+    },
+    {
+      "id": "ras",
+      "group": "rajasthan",
+      "title": "RAS Pre",
+      "subtitle": "Coming Soon",
+      "icon": "👮",
+      "tag": "Soon",
+      "thumbnail": "",
+      "gradient": "linear-gradient(135deg, #475569 0%, #334155 100%)",
+      "ready": false,
+      "folder": "ras",
+      "overview": "Jald aa raha hai...",
+      "tests": []
+    }
+  ]
+}
