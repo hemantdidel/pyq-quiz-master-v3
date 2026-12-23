@@ -61,6 +61,28 @@
       "tests": []
     },
     {
+      "id": "computer",
+      "group": "subject",
+      "title": "Computer Awareness (PYQ + MCQ)",
+      "subtitle": "Ch-1 Complete: RPSC, RSSB, Police PYQs & 234 MCQs",
+      "icon": "💻",
+      "tag": "Live",
+      "thumbnail": "assets/thumbs/computer.webp",
+      "gradient": "linear-gradient(135deg, #0284c7 0%, #4f46e5 100%)",
+      "ready": true,
+      "folder": "computer",
+      "overview": "राजस्थान पुलिस कॉन्स्टेबल (2020, 2022, 2024) तथा RPSC/RSSB की विगत परीक्षाओं में पूछे गए कंप्यूटर के सभी टॉपिक-वाइज PYQs एवं MCQs विस्तृत व्याख्या सहित।",
+      "tests": [
+        { "title": "Ch-1: RPSC & RSSB PYQs (65 Qs)", "file": "ch01-rpsc-rssb.json", "questions": 65, "time": 45, "tag": "PYQ" },
+        { "title": "Ch-1: Police Constable PYQs (58 Qs)", "file": "ch01-police-pyq.json", "questions": 58, "time": 40, "tag": "PYQ" },
+        { "title": "Ch-1: Practice MCQ Set-01 (50 Qs)", "file": "ch01-mcq-01.json", "questions": 50, "time": 35, "tag": "MCQ" },
+        { "title": "Ch-1: Practice MCQ Set-02 (50 Qs)", "file": "ch01-mcq-02.json", "questions": 50, "time": 35, "tag": "MCQ" },
+        { "title": "Ch-1: Practice MCQ Set-03 (50 Qs)", "file": "ch01-mcq-03.json", "questions": 50, "time": 35, "tag": "MCQ" },
+        { "title": "Ch-1: Practice MCQ Set-04 (50 Qs)", "file": "ch01-mcq-04.json", "questions": 50, "time": 35, "tag": "MCQ" },
+        { "title": "Ch-1: Practice MCQ Set-05 (34 Qs)", "file": "ch01-mcq-05.json", "questions": 34, "time": 25, "tag": "MCQ" }
+      ]
+    },
+    {
       "id": "raj-gk",
       "group": "subject",
       "title": "Rajasthan GK",
@@ -87,22 +109,6 @@
       "folder": "india-gk",
       "overview": "Bharat ka itihas, bhugol, samvidhan aur arthvyavastha par aadharit MCQ sets.",
       "tests": []
-    },
-    {
-      "id": "computer",
-      "group": "subject",
-      "title": "Computer Awareness (PYQ + MCQ)",
-      "subtitle": "Ch-1: परिचय, विकास एवं कार्यप्रणाली (Live)",
-      "icon": "💻",
-      "tag": "Live",
-      "thumbnail": "assets/thumbs/computer.webp",
-      "gradient": "linear-gradient(135deg, #0284c7 0%, #4f46e5 100%)",
-      "ready": true,
-      "folder": "computer",
-      "overview": "राजस्थान पुलिस कॉन्स्टेबल (2020, 2022, 2024) तथा RPSC/RSSB की विगत परीक्षाओं में पूछे गए कंप्यूटर के सभी टॉपिक-वाइज PYQs एवं MCQs विस्तृत व्याख्या सहित।",
-      "tests": [
-        { "title": "Ch-1: RPSC & RSSB PYQs (65 Qs)", "file": "ch01-rpsc-rssb.json", "questions": 65, "time": 45, "tag": "PYQ" }
-      ]
     },
     {
       "id": "hindi",
