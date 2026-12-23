@@ -91,16 +91,18 @@
     {
       "id": "computer",
       "group": "subject",
-      "title": "Computer Awareness",
-      "subtitle": "Hardware, Software, Networking & MS Office",
+      "title": "Computer Awareness (PYQ + MCQ)",
+      "subtitle": "Ch-1: परिचय, विकास एवं कार्यप्रणाली (Live)",
       "icon": "💻",
-      "tag": "live",
+      "tag": "Live",
       "thumbnail": "assets/thumbs/computer.webp",
       "gradient": "linear-gradient(135deg, #0284c7 0%, #4f46e5 100%)",
       "ready": true,
       "folder": "computer",
-      "overview": "RPSC aur RSSB parikshaon ke liye Computer evam ICT ke mahatvapurna prashn.",
-      "tests": []
+      "overview": "राजस्थान पुलिस कॉन्स्टेबल (2020, 2022, 2024) तथा RPSC/RSSB की विगत परीक्षाओं में पूछे गए कंप्यूटर के सभी टॉपिक-वाइज PYQs एवं MCQs विस्तृत व्याख्या सहित।",
+      "tests": [
+        { "title": "Ch-1: RPSC & RSSB PYQs (65 Qs)", "file": "ch01-rpsc-rssb.json", "questions": 65, "time": 45, "tag": "PYQ" }
+      ]
     },
     {
       "id": "hindi",
