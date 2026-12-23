@@ -54,8 +54,11 @@ document.querySelectorAll(".nav-item").forEach(btn => {
 });
 
 // Load catalog.json
-fetch("data/catalog.json")
-  .then(res => res.json())
+fetch("data/catalog.json?v=3")
+  .then(res => {
+    if (!res.ok) throw new Error("Catalog not found");
+    return res.json();
+  })
   .then(data => {
     catalog = data.items || [];
     renderCatalog();
@@ -64,7 +67,7 @@ fetch("data/catalog.json")
   })
   .catch(() => {
     document.getElementById("catalogGrid").innerHTML =
-      `<div class="card"><div class="card-body"><h3>⚠ Catalog load nahi hua</h3><p>Check data/catalog.json</p></div></div>`;
+      `<div class="card" style="grid-column:1/-1;text-align:center;"><div class="card-body"><h3>⚠ Catalog load nahi hua</h3><p>Check data/catalog.json</p></div></div>`;
   });
 
 function getStickerClass(tag, ready) {
@@ -113,7 +116,7 @@ function renderCatalog() {
 
   const grid = document.getElementById("catalogGrid");
   if (!list.length) {
-    grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;"><div class="card-body"><h3>Koi result nahi mila</h3></div></div>`;
+    grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;"><div class="card-body"><h3>Koi result nahi mila</h3><p>Filter ya search shabd badal kar dekhein.</p></div></div>`;
     return;
   }
 
