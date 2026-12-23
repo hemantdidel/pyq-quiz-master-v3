@@ -54,7 +54,7 @@ document.querySelectorAll(".nav-item").forEach(btn => {
 });
 
 // Load catalog.json
-fetch("data/catalog.json?v=3")
+fetch("data/catalog.json?v=4")
   .then(res => {
     if (!res.ok) throw new Error("Catalog not found");
     return res.json();
@@ -76,6 +76,73 @@ function getStickerClass(tag, ready) {
   if (t.includes("trend") || t.includes("popular")) return "sticker-trending";
   if (t.includes("special")) return "sticker-special";
   return "sticker-live";
+}
+
+// Helper: Tests ko Chapter ke hisaab se group karne ke liye
+function groupTestsByChapter(tests) {
+  const groups = [];
+  const map = new Map();
+
+  (tests || []).forEach(t => {
+    const chName = t.chapter || null;
+    if (!chName) return;
+    if (!map.has(chName)) {
+      const obj = { chapter: chName, tests: [] };
+      map.set(chName, obj);
+      groups.push(obj);
+    }
+    map.get(chName).tests.push(t);
+  });
+
+  return groups;
+}
+
+// Helper: Accordion HTML builder
+function buildAccordionHtml(groups, folder, courseTitle = "") {
+  return groups.map((g, idx) => `
+    <div class="chapter-acc">
+      <button class="chapter-acc-head" type="button" data-acc-idx="${idx}">
+        <div class="chapter-acc-info">
+          <h4>📁 ${g.chapter}</h4>
+          <span>${courseTitle ? `${courseTitle} • ` : ""}${g.tests.length} Tests</span>
+        </div>
+        <span class="chapter-acc-arrow">▾</span>
+      </button>
+      <div class="chapter-acc-body hidden">
+        ${g.tests.map(t => `
+          <div class="test-row test-row-nested">
+            <div>
+              <h4>${t.title}</h4>
+              <div class="test-meta">${t.questions} Qs • ${t.time} Min • ${t.tag || "PYQ"}</div>
+            </div>
+            <a class="btn-start" href="quiz.html?file=data/tests/${folder}/${t.file}">Start →</a>
+          </div>
+        `).join("")}
+      </div>
+    </div>
+  `).join("");
+}
+
+// Helper: Click event bind karne ke liye
+function bindAccordionEvents(container) {
+  container.querySelectorAll(".chapter-acc-head").forEach(head => {
+    head.addEventListener("click", () => {
+      const card = head.closest(".chapter-acc");
+      const body = card.querySelector(".chapter-acc-body");
+      const isOpen = card.classList.contains("open");
+
+      // Baaki open chapters ko band karein (clean UI ke liye)
+      container.querySelectorAll(".chapter-acc").forEach(other => {
+        other.classList.remove("open");
+        other.querySelector(".chapter-acc-body")?.classList.add("hidden");
+      });
+
+      if (!isOpen) {
+        card.classList.add("open");
+        body.classList.remove("hidden");
+      }
+    });
+  });
 }
 
 function buildCardHtml(item) {
@@ -142,20 +209,30 @@ function renderSaved() {
 
 function renderAllTests() {
   const box = document.getElementById("allTestsList");
-  const rows = [];
+  const blocks = [];
+
   catalog.filter(c => c.ready !== false).forEach(course => {
-    (course.tests || []).forEach(t => {
-      rows.push(`
-        <div class="test-row">
-          <div>
-            <h4>${course.icon} ${t.title}</h4>
-            <div class="test-meta">${course.title} • ${t.questions} Qs • ${t.time} Min</div>
-          </div>
-          <a class="btn-start" href="quiz.html?file=data/tests/${course.folder}/${t.file}">Start →</a>
-        </div>`);
-    });
+    const tests = course.tests || [];
+    const groups = groupTestsByChapter(tests);
+
+    if (groups.length > 0) {
+      blocks.push(buildAccordionHtml(groups, course.folder, course.title));
+    } else {
+      tests.forEach(t => {
+        blocks.push(`
+          <div class="test-row">
+            <div>
+              <h4>${course.icon} ${t.title}</h4>
+              <div class="test-meta">${course.title} • ${t.questions} Qs • ${t.time} Min</div>
+            </div>
+            <a class="btn-start" href="quiz.html?file=data/tests/${course.folder}/${t.file}">Start →</a>
+          </div>`);
+      });
+    }
   });
-  box.innerHTML = rows.join("") || `<p style="color:var(--muted);">No live tests found.</p>`;
+
+  box.innerHTML = blocks.join("") || `<p style="color:var(--muted);">No live tests found.</p>`;
+  bindAccordionEvents(box);
 }
 
 // Filter chips & search
@@ -206,14 +283,22 @@ function renderModalBody() {
       </div>`;
     document.getElementById("saveCourseBtn").addEventListener("click", () => toggleSaveCourse(currentCourse.id));
   } else {
-    body.innerHTML = (currentCourse.tests || []).map(t => `
-      <div class="test-row">
-        <div>
-          <h4>${t.title}</h4>
-          <div class="test-meta">${t.questions} Qs • ${t.time} Min • ${t.tag || "PYQ"}</div>
-        </div>
-        <a class="btn-start" href="quiz.html?file=data/tests/${currentCourse.folder}/${t.file}">Start Test →</a>
-      </div>`).join("");
+    const tests = currentCourse.tests || [];
+    const groups = groupTestsByChapter(tests);
+
+    if (groups.length > 0) {
+      body.innerHTML = buildAccordionHtml(groups, currentCourse.folder);
+      bindAccordionEvents(body);
+    } else {
+      body.innerHTML = tests.map(t => `
+        <div class="test-row">
+          <div>
+            <h4>${t.title}</h4>
+            <div class="test-meta">${t.questions} Qs • ${t.time} Min • ${t.tag || "PYQ"}</div>
+          </div>
+          <a class="btn-start" href="quiz.html?file=data/tests/${currentCourse.folder}/${t.file}">Start Test →</a>
+        </div>`).join("");
+    }
   }
 }
 
