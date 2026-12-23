@@ -97,33 +97,38 @@ function groupTestsByChapter(tests) {
   return groups;
 }
 
-// Helper: Accordion HTML builder
+// Helper: Accordion HTML builder (Total Tests + Total Questions auto-count)
 function buildAccordionHtml(groups, folder, courseTitle = "") {
-  return groups.map((g, idx) => `
-    <div class="chapter-acc">
-      <button class="chapter-acc-head" type="button" data-acc-idx="${idx}">
-        <div class="chapter-acc-info">
-          <h4>📁 ${g.chapter}</h4>
-          <span>${courseTitle ? `${courseTitle} • ` : ""}${g.tests.length} Tests</span>
-        </div>
-        <span class="chapter-acc-arrow">▾</span>
-      </button>
-      <div class="chapter-acc-body hidden">
-        ${g.tests.map(t => `
-          <div class="test-row test-row-nested">
-            <div>
-              <h4>${t.title}</h4>
-              <div class="test-meta">${t.questions} Qs • ${t.time} Min • ${t.tag || "PYQ"}</div>
-            </div>
-            <a class="btn-start" href="quiz.html?file=data/tests/${folder}/${t.file}">Start →</a>
+  return groups.map((g, idx) => {
+    const totalTests = g.tests.length;
+    const totalQs = g.tests.reduce((sum, t) => sum + (Number(t.questions) || 0), 0);
+
+    return `
+      <div class="chapter-acc">
+        <button class="chapter-acc-head" type="button" data-acc-idx="${idx}">
+          <div class="chapter-acc-info">
+            <h4>📁 ${g.chapter}</h4>
+            <span>${courseTitle ? `${courseTitle} • ` : ""}${totalTests} Tests • ${totalQs} Qs</span>
           </div>
-        `).join("")}
+          <span class="chapter-acc-arrow">▾</span>
+        </button>
+        <div class="chapter-acc-body hidden">
+          ${g.tests.map(t => `
+            <div class="test-row test-row-nested">
+              <div>
+                <h4>${t.title}</h4>
+                <div class="test-meta">${t.questions} Qs • ${t.time} Min • ${t.tag || "PYQ"}</div>
+              </div>
+              <a class="btn-start" href="quiz.html?file=data/tests/${folder}/${t.file}">Start →</a>
+            </div>
+          `).join("")}
+        </div>
       </div>
-    </div>
-  `).join("");
+    `;
+  }).join("");
 }
 
-// Helper: Click event bind karne ke liye
+// Helper: Accordion click event bind karne ke liye
 function bindAccordionEvents(container) {
   container.querySelectorAll(".chapter-acc-head").forEach(head => {
     head.addEventListener("click", () => {
@@ -131,7 +136,7 @@ function bindAccordionEvents(container) {
       const body = card.querySelector(".chapter-acc-body");
       const isOpen = card.classList.contains("open");
 
-      // Baaki open chapters ko band karein (clean UI ke liye)
+      // Baaki open chapters ko band karein
       container.querySelectorAll(".chapter-acc").forEach(other => {
         other.classList.remove("open");
         other.querySelector(".chapter-acc-body")?.classList.add("hidden");
