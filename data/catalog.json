@@ -8,13 +8,15 @@
       "title": "Rajasthan Police Constable",
       "subtitle": "Previous Year Papers & Mock Tests",
       "icon": "🛡️",
-      "tag": "Coming Soon",
+      "tag": "Live",
       "thumbnail": "assets/thumbs/constable.webp",
       "gradient": "linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%)",
-      "ready": false,
+      "ready": true,
       "folder": "constable",
       "overview": "Rajasthan Police Constable bharti ke liye pichle saalon ke papers aur model mock tests.",
-      "tests": []
+      "tests": [
+        { "title": "Constable Demo Test — 01", "file": "set01.json", "questions": 5, "time": 5, "tag": "Demo" }
+      ]
     },
     {
       "id": "vdo",
