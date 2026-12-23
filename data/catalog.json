@@ -79,7 +79,25 @@
         { "chapter": "1. कम्प्यूटर : परिचय, विकास एवं कार्यप्रणाली", "title": "Practice MCQ Set-02 (50 Qs)", "file": "ch01-mcq-02.json", "questions": 50, "time": 35, "tag": "MCQ" },
         { "chapter": "1. कम्प्यूटर : परिचय, विकास एवं कार्यप्रणाली", "title": "Practice MCQ Set-03 (50 Qs)", "file": "ch01-mcq-03.json", "questions": 50, "time": 35, "tag": "MCQ" },
         { "chapter": "1. कम्प्यूटर : परिचय, विकास एवं कार्यप्रणाली", "title": "Practice MCQ Set-04 (50 Qs)", "file": "ch01-mcq-04.json", "questions": 50, "time": 35, "tag": "MCQ" },
-        { "chapter": "1. कम्प्यूटर : परिचय, विकास एवं कार्यप्रणाली", "title": "Practice MCQ Set-05 (34 Qs)", "file": "ch01-mcq-05.json", "questions": 34, "time": 25, "tag": "MCQ" }
+        { "chapter": "1. कम्प्यूटर : परिचय, विकास एवं कार्यप्रणाली", "title": "Practice MCQ Set-05 (34 Qs)", "file": "ch01-mcq-05.json", "questions": 34, "time": 25, "tag": "MCQ" },
+
+        { "chapter": "2. इनपुट एवं आउटपुट डिवाइसेज", "title": "RPSC & RSSB PYQs (73 Qs)", "file": "ch02-rpsc-rssb.json", "questions": 73, "time": 50, "tag": "PYQ" },
+        { "chapter": "2. इनपुट एवं आउटपुट डिवाइसेज", "title": "Police Constable PYQs (111 Qs)", "file": "ch02-police-pyq.json", "questions": 111, "time": 75, "tag": "PYQ" },
+        { "chapter": "2. इनपुट एवं आउटपुट डिवाइसेज", "title": "Practice MCQ Set-01 (50 Qs)", "file": "ch02-mcq-01.json", "questions": 50, "time": 35, "tag": "MCQ" },
+        { "chapter": "2. इनपुट एवं आउटपुट डिवाइसेज", "title": "Practice MCQ Set-02 (50 Qs)", "file": "ch02-mcq-02.json", "questions": 50, "time": 35, "tag": "MCQ" },
+        { "chapter": "2. इनपुट एवं आउटपुट डिवाइसेज", "title": "Practice MCQ Set-03 (50 Qs)", "file": "ch02-mcq-03.json", "questions": 50, "time": 35, "tag": "MCQ" },
+        { "chapter": "2. इनपुट एवं आउटपुट डिवाइसेज", "title": "Practice MCQ Set-04 (51 Qs)", "file": "ch02-mcq-04.json", "questions": 51, "time": 35, "tag": "MCQ" },
+
+        { "chapter": "3. हार्डवेयर एवं सॉफ्टवेयर (ऑपरेटिंग सिस्टम)", "title": "RPSC & RSSB PYQs (75 Qs)", "file": "ch03-rpsc-rssb.json", "questions": 75, "time": 50, "tag": "PYQ" },
+        { "chapter": "3. हार्डवेयर एवं सॉफ्टवेयर (ऑपरेटिंग सिस्टम)", "title": "Police Constable PYQs (90 Qs)", "file": "ch03-police-pyq.json", "questions": 90, "time": 60, "tag": "PYQ" },
+        { "chapter": "3. हार्डवेयर एवं सॉफ्टवेयर (ऑपरेटिंग सिस्टम)", "title": "Practice MCQ Set-01 (50 Qs)", "file": "ch03-mcq-01.json", "questions": 50, "time": 35, "tag": "MCQ" },
+        { "chapter": "3. हार्डवेयर एवं सॉफ्टवेयर (ऑपरेटिंग सिस्टम)", "title": "Practice MCQ Set-02 (50 Qs)", "file": "ch03-mcq-02.json", "questions": 50, "time": 35, "tag": "MCQ" },
+        { "chapter": "3. हार्डवेयर एवं सॉफ्टवेयर (ऑपरेटिंग सिस्टम)", "title": "Practice MCQ Set-03 (50 Qs)", "file": "ch03-mcq-03.json", "questions": 50, "time": 35, "tag": "MCQ" },
+        { "chapter": "3. हार्डवेयर एवं सॉफ्टवेयर (ऑपरेटिंग सिस्टम)", "title": "Practice MCQ Set-04 (56 Qs)", "file": "ch03-mcq-04.json", "questions": 56, "time": 40, "tag": "MCQ" },
+
+        { "chapter": "4. मेमोरी", "title": "Practice MCQ Set-01 (50 Qs)", "file": "ch04-mcq-01.json", "questions": 50, "time": 35, "tag": "MCQ" },
+        { "chapter": "4. मेमोरी", "title": "Practice MCQ Set-02 (50 Qs)", "file": "ch04-mcq-02.json", "questions": 50, "time": 35, "tag": "MCQ" },
+        { "chapter": "4. मेमोरी", "title": "Practice MCQ Set-03 (55 Qs)", "file": "ch04-mcq-03.json", "questions": 55, "time": 40, "tag": "MCQ" }
       ]
     },
     {
