@@ -160,7 +160,11 @@ function renderQuestion() {
   if (!q) return;
 
   DOM.questionNumber.textContent = `Question ${QuizApp.current + 1} / ${QuizApp.data.length}`;
-  DOM.questionBox.innerHTML = `<h2>Q${QuizApp.current + 1}. ${q.question}</h2>`;
+  const examBadge = q.exam
+  ? ` <span class="exam-tag">[${q.exam}]</span>`
+  : "";
+
+DOM.questionBox.innerHTML = `<h2>Q${QuizApp.current + 1}. ${q.question}${examBadge}</h2>`;
   DOM.optionsBox.innerHTML = "";
 
   const keys = ["A", "B", "C", "D", "E"];
