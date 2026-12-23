@@ -2,30 +2,21 @@
 <html lang="hi" data-theme="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PYQ Quiz Master | Railway SSC Rajasthan CET Librarian REET Mock Tests</title>
-  <meta name="description" content="Practice Railway, SSC, Rajasthan CET, Librarian Grade-III, REET, RAS, Patwari, VDO, Banking and Previous Year Questions with free online mock tests and detailed solutions.">
-  <meta name="keywords" content="PYQ, Railway PYQ, SSC PYQ, Rajasthan GK, India GK, CET, Librarian, REET, RAS, Patwari, VDO, Mock Test">
-  <meta name="author" content="Hemant Didel">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>PYQ Quiz Master | Rajasthan & Central Govt Mock Tests</title>
+  <meta name="description" content="Practice Railway, SSC, Rajasthan CET, Current Affairs, Computer & Rajasthan GK PYQs with free online mock tests and detailed solutions.">
   <meta name="robots" content="index,follow">
-  <link rel="canonical" href="https://hemantdidel.github.io/pyq-quiz-master-v3/">
   <link rel="icon" href="assets/favicon.ico">
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#4f46e5">
+  <meta name="theme-color" content="#1e3a8a">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/theme.css">
-  <link rel="stylesheet" href="css/pwa.css">
+  <link rel="stylesheet" href="css/app.css">
 
-  <meta property="og:title" content="PYQ Quiz Master">
-  <meta property="og:description" content="Practice Previous Year Questions & Mock Tests Free">
-  <meta property="og:image" content="assets/banner.webp">
-  <meta property="og:url" content="https://hemantdidel.github.io/pyq-quiz-master-v3/">
-  <meta property="og:type" content="website">
-
+  <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-5SK4X5JMGX"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -35,100 +26,107 @@
   </script>
 </head>
 <body>
-  <header class="navbar">
-    <div class="nav-inner">
-      <a href="index.html" class="brand">
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
         <div class="brand-badge">Q</div>
-        <span>PYQ Quiz Master <small style="color:var(--primary)">v3</small></span>
-      </a>
-      <div class="nav-actions">
-        <button class="icon-btn" id="themeToggle" type="button">☀️ Light</button>
+        <span>PYQ Quiz Master</span>
       </div>
+      <button class="icon-btn" id="themeToggle" type="button">☀️ Light</button>
     </div>
   </header>
 
-  <section class="hero">
-    <span class="hero-tag">Rajasthan & Central Exams • Verified PYQs</span>
-    <h1>Apne Exam ki Taiyari Karein — Smart Tarike Se</h1>
-    <p>Exam-Wise aur Subject-Wise dono test series ek hi clean aur fast interface mein.</p>
-
-    <div class="search-wrap">
-      <span class="search-icon">🔍</span>
-      <input type="text" id="searchInput" placeholder="Exam ya Subject search karein (e.g. CET, Librarian, History, Computer)...">
-    </div>
-
-    <div class="mode-tabs" role="tablist">
-      <button class="mode-tab active" data-mode="exam" type="button">🎯 Exam-Wise</button>
-      <button class="mode-tab" data-mode="subject" type="button">📚 Subject-Wise</button>
-      <button class="mode-tab" data-mode="central" type="button">🇮🇳 Central</button>
-    </div>
-  </section>
-
-  <section class="notice-ticker">
-    <div class="notice-box">
-      <span class="notice-label">📢 Update</span>
-      <a href="VIDYA-SAMBAL-YOJANA/index.html" class="notice-link">
-        विद्या संबल योजना Merit Calculator (Level-1, Level-2, Senior Teacher, Lecturer) — अभी Calculate करें →
-      </a>
-    </div>
-  </section>
-
   <main class="container">
-    <div class="section-head">
-      <h2 id="sectionTitle">🎯 Rajasthan Government Exams</h2>
-    </div>
+    <!-- TAB 1: HOME -->
+    <section id="tab-home">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Exam ya Subject search karein (e.g. CET, Computer, History)...">
+      </div>
 
-    <div class="grid" id="cardContainer">
-      <div class="card"><h3>Loading...</h3></div>
-    </div>
+      <div class="chips" id="filterChips">
+        <button class="chip active" data-filter="all" type="button">All</button>
+        <button class="chip" data-filter="rajasthan" type="button">🏰 Rajasthan Exams</button>
+        <button class="chip" data-filter="subject" type="button">📚 Subject-Wise</button>
+        <button class="chip" data-filter="central" type="button">🇮🇳 Central Exams</button>
+      </div>
 
-    <section style="margin-top: 28px;">
-      <div class="section-head"><h2>🔥 Popular Quick Links</h2></div>
-      <div class="popular-grid">
-        <a class="popular-chip" href="browse.html?path=rajasthan/librarian">📘 Librarian Gr-III</a>
-        <a class="popular-chip" href="browse.html?path=rajasthan/cet">🎯 Rajasthan CET</a>
-        <a class="popular-chip" href="browse.html?path=subject-wise/rajasthan-gk">🏰 Rajasthan GK</a>
-        <a class="popular-chip" href="browse.html?path=central/railway">🚂 Railway</a>
-        <a class="popular-chip" href="browse.html?path=central/ssc">📋 SSC</a>
-        <a class="popular-chip" href="browse.html?path=rajasthan/reet">🍎 REET</a>
+      <div class="sec-title">
+        <span id="gridTitle">🔥 Available & Upcoming Test Series</span>
+      </div>
+
+      <div class="grid" id="catalogGrid">
+        <div class="card"><div class="card-body"><h3>Loading...</h3></div></div>
       </div>
     </section>
 
-    <section class="stats-grid">
-      <div class="stat-box"><h3>500+</h3><p>Practice Sets</p></div>
-      <div class="stat-box"><h3>20K+</h3><p>Questions</p></div>
-      <div class="stat-box"><h3>50+</h3><p>Exams</p></div>
+    <!-- TAB 2: MY COURSES (SAVED / BOOKMARKED) -->
+    <section id="tab-courses" class="hidden">
+      <div class="sec-title"><span>⭐ My Saved Courses</span></div>
+      <div class="grid" id="savedGrid"></div>
+    </section>
+
+    <!-- TAB 3: TESTS (ALL LIVE TEST SETS) -->
+    <section id="tab-tests" class="hidden">
+      <div class="sec-title"><span>📝 All Live Mock Tests</span></div>
+      <div id="allTestsList"></div>
+    </section>
+
+    <!-- TAB 4: PROFILE -->
+    <section id="tab-profile" class="hidden">
+      <div class="profile-card">
+        <div class="avatar" id="profileAvatar">H</div>
+        <h2 id="profileName">Student</h2>
+        <p style="color:var(--muted); font-size:0.85rem;">PYQ Quiz Master • Free Member</p>
+        <button class="btn-start" style="margin-top:12px;" id="editNameBtn" type="button">✏️ Naam Badlein</button>
+
+        <div class="profile-links">
+          <a class="profile-link" href="VIDYA-SAMBAL-YOJANA/index.html"><span>📢 Vidya Sambal Merit Calculator</span><span>→</span></a>
+          <a class="profile-link" href="about.html"><span>ℹ️ About Us</span><span>→</span></a>
+          <a class="profile-link" href="contact.html"><span>📞 Contact</span><span>→</span></a>
+          <a class="profile-link" href="privacy-policy.html"><span>🔒 Privacy Policy</span><span>→</span></a>
+          <a class="profile-link" href="terms.html"><span>📄 Terms & Disclaimer</span><span>→</span></a>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <p><strong>🎯 PYQ Quiz Master</strong> — Practice • Learn • Succeed</p>
-    <p>Made with ❤️ by <strong>HEMANT DIDEL</strong></p>
-    <div class="footer-links">
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-      <a href="privacy-policy.html">Privacy Policy</a>
-      <a href="terms.html">Terms</a>
-      <a href="disclaimer.html">Disclaimer</a>
+  <!-- COURSE DETAIL MODAL (OVERVIEW / CONTENT) -->
+  <div id="courseModal" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <h3 id="modalTitle">Course</h3>
+        <button class="modal-close" id="closeModal" type="button">✕ Close</button>
+      </div>
+      <div id="modalThumbWrap"></div>
+      <div class="modal-tabs">
+        <button class="modal-tab active" data-mtab="overview" type="button">OVERVIEW</button>
+        <button class="modal-tab" data-mtab="content" type="button">CONTENT</button>
+      </div>
+      <div id="modalBody"></div>
     </div>
-    <p>© 2026 All Rights Reserved.</p>
-  </footer>
-
-  <div id="installPopup">
-    <h3>📲 Install App</h3>
-    <p>Install PYQ Quiz Master for a faster and full-screen experience.</p>
-    <button id="installNow">Install</button>
-    <button id="closePopup">Later</button>
   </div>
 
+  <!-- 4-TAB BOTTOM NAVIGATION -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-tab="home" type="button">
+      <span class="nav-ico">🏠</span>
+      <span>Home</span>
+    </button>
+    <button class="nav-item" data-tab="courses" type="button">
+      <span class="nav-ico">📚</span>
+      <span>My Courses</span>
+    </button>
+    <button class="nav-item" data-tab="tests" type="button">
+      <span class="nav-ico">📝</span>
+      <span>Tests</span>
+    </button>
+    <button class="nav-item" data-tab="profile" type="button">
+      <span class="nav-ico">👤</span>
+      <span>Profile</span>
+    </button>
+  </nav>
+
   <script src="js/app.js"></script>
-  <script src="js/pwa.js"></script>
-  <script>
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("service-worker.js").catch(() => {});
-      });
-    }
-  </script>
 </body>
 </html>
