@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>PYQ Quiz Master | Rajasthan & Central Govt Mock Tests</title>
-  <meta name="description" content="Practice Railway, SSC, Rajasthan CET, Current Affairs, Computer & Rajasthan GK PYQs with free online mock tests and detailed solutions.">
+  <title>PYQ Quiz Master | Rajasthan Exam & Subject-Wise Mock Tests</title>
+  <meta name="description" content="Practice Rajasthan Police Constable, VDO, Patwari, REET and Subject-Wise PYQs with free online mock tests and detailed solutions.">
   <meta name="robots" content="index,follow">
   <link rel="icon" href="assets/favicon.ico">
   <link rel="manifest" href="manifest.json">
@@ -41,14 +41,13 @@
     <section id="tab-home">
       <div class="search-box">
         <span class="search-icon">🔍</span>
-        <input type="text" id="searchInput" placeholder="Exam ya Subject search karein (e.g. CET, Computer, History)...">
+        <input type="text" id="searchInput" placeholder="Exam ya Subject search karein (e.g. Constable, Computer, GK)...">
       </div>
 
       <div class="chips" id="filterChips">
         <button class="chip active" data-filter="all" type="button">All</button>
-        <button class="chip" data-filter="rajasthan" type="button">🏰 Rajasthan Exams</button>
+        <button class="chip" data-filter="exam" type="button">🎯 Exam-Wise</button>
         <button class="chip" data-filter="subject" type="button">📚 Subject-Wise</button>
-        <button class="chip" data-filter="central" type="button">🇮🇳 Central Exams</button>
       </div>
 
       <div class="sec-title">
@@ -60,13 +59,13 @@
       </div>
     </section>
 
-    <!-- TAB 2: MY COURSES (SAVED / BOOKMARKED) -->
+    <!-- TAB 2: MY COURSES -->
     <section id="tab-courses" class="hidden">
       <div class="sec-title"><span>⭐ My Saved Courses</span></div>
       <div class="grid" id="savedGrid"></div>
     </section>
 
-    <!-- TAB 3: TESTS (ALL LIVE TEST SETS) -->
+    <!-- TAB 3: TESTS -->
     <section id="tab-tests" class="hidden">
       <div class="sec-title"><span>📝 All Live Mock Tests</span></div>
       <div id="allTestsList"></div>
@@ -91,7 +90,7 @@
     </section>
   </main>
 
-  <!-- COURSE DETAIL MODAL (OVERVIEW / CONTENT) -->
+  <!-- COURSE DETAIL MODAL -->
   <div id="courseModal" class="modal-backdrop hidden">
     <div class="modal-sheet">
       <div class="modal-top">
@@ -128,5 +127,12 @@
   </nav>
 
   <script src="js/app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("service-worker.js").catch(() => {});
+      });
+    }
+  </script>
 </body>
 </html>
