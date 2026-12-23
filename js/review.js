@@ -63,9 +63,13 @@ function renderReview(filter = "all") {
     const card = document.createElement("div");
     card.className = `reviewCard ${cardClass}`;
 
+    const examBadge = question.exam
+      ? ` <span class="exam-tag">[${question.exam}]</span>`
+      : "";
+
     let html = `
       <span class="status ${statusClass}">${status}</span>
-      <h3>Q${index + 1}. ${question.question}</h3>
+      <h3>Q${index + 1}. ${question.question}${examBadge}</h3>
     `;
 
     question.options.forEach((option, i) => {
