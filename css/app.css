@@ -405,3 +405,19 @@ a { color: inherit; text-decoration: none; }
   color: var(--primary);
   background: var(--primary-soft);
 }
+.exam-tag {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 0.78em;
+  font-weight: 700;
+  color: #f59e0b; /* Golden-Orange colour */
+  background: rgba(245, 158, 11, 0.12);
+  padding: 2px 7px;
+  border-radius: 6px;
+  vertical-align: middle;
+}
+
+[data-theme="light"] .exam-tag {
+  color: #b45309;
+  background: rgba(245, 158, 11, 0.16);
+}
