@@ -94,10 +94,10 @@
       "title": "Computer Awareness",
       "subtitle": "Hardware, Software, Networking & MS Office",
       "icon": "💻",
-      "tag": "Coming Soon",
+      "tag": "live",
       "thumbnail": "assets/thumbs/computer.webp",
       "gradient": "linear-gradient(135deg, #0284c7 0%, #4f46e5 100%)",
-      "ready": false,
+      "ready": true,
       "folder": "computer",
       "overview": "RPSC aur RSSB parikshaon ke liye Computer evam ICT ke mahatvapurna prashn.",
       "tests": []
