@@ -1,98 +1,239 @@
 "use strict";
 
-const cardContainer = document.getElementById("cardContainer");
-const searchInput = document.getElementById("searchInput");
-const sectionTitle = document.getElementById("sectionTitle");
-const modeTabs = document.querySelectorAll(".mode-tab");
-const themeToggle = document.getElementById("themeToggle");
+let catalog = [];
+let activeFilter = "all";
+let currentCourse = null;
+let modalTab = "overview";
 
-const SOURCES = {
-  exam: { title: "🎯 Rajasthan Government Exams", url: "data/rajasthan/exams.json", prefix: "rajasthan" },
-  subject: { title: "📚 Subject-Wise Test Series", url: "data/subject-wise/exams.json", prefix: "subject-wise" },
-  central: { title: "🇮🇳 Central Government Exams", url: "data/central/exams.json", prefix: "central" }
-};
+const SAVED_KEY = "pqm_saved_courses";
 
-let currentMode = "exam";
-const cache = {};
+function getSavedIds() {
+  try {
+    return JSON.parse(localStorage.getItem(SAVED_KEY) || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function toggleSaveCourse(id) {
+  const saved = getSavedIds();
+  const idx = saved.indexOf(id);
+  if (idx >= 0) saved.splice(idx, 1);
+  else saved.push(id);
+  localStorage.setItem(SAVED_KEY, JSON.stringify(saved));
+  renderSaved();
+  if (currentCourse && currentCourse.id === id) renderModalBody();
+}
 
 // Theme toggle
+const themeBtn = document.getElementById("themeToggle");
 const savedTheme = localStorage.getItem("pqm-theme") || "dark";
 document.documentElement.setAttribute("data-theme", savedTheme);
-if (themeToggle) {
-  themeToggle.textContent = savedTheme === "dark" ? "☀️ Light" : "🌙 Dark";
-  themeToggle.addEventListener("click", () => {
-    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next);
-    localStorage.setItem("pqm-theme", next);
-    themeToggle.textContent = next === "dark" ? "☀️ Light" : "🌙 Dark";
-  });
-}
+themeBtn.textContent = savedTheme === "dark" ? "☀️ Light" : "🌙 Dark";
+themeBtn.addEventListener("click", () => {
+  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  localStorage.setItem("pqm-theme", next);
+  themeBtn.textContent = next === "dark" ? "☀️ Light" : "🌙 Dark";
+});
 
-async function loadMode(mode) {
-  currentMode = mode;
-  const meta = SOURCES[mode];
-  sectionTitle.textContent = meta.title;
-
-  if (!cache[mode]) {
-    cardContainer.innerHTML = `<div class="card"><h3>Loading...</h3></div>`;
-    try {
-      const res = await fetch(meta.url);
-      if (!res.ok) throw new Error("Failed to load");
-      cache[mode] = await res.json();
-    } catch (e) {
-      cardContainer.innerHTML = `
-        <div class="card">
-          <h3>⚠ Unable to Load</h3>
-          <p>Check if <code>${meta.url}</code> exists.</p>
-        </div>`;
-      return;
-    }
-  }
-  renderCards();
-}
-
-function renderCards() {
-  const keyword = (searchInput?.value || "").trim().toLowerCase();
-  const list = cache[currentMode] || [];
-  const prefix = SOURCES[currentMode].prefix;
-
-  const filtered = list.filter(item => {
-    const name = (item.name || item.title || "").toLowerCase();
-    const desc = (item.description || "").toLowerCase();
-    return name.includes(keyword) || desc.includes(keyword);
-  });
-
-  if (!filtered.length) {
-    cardContainer.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;"><h3>Koi result nahi mila</h3><p>Kisi aur exam ya subject ka naam try karein.</p></div>`;
-    return;
-  }
-
-  cardContainer.innerHTML = filtered.map(item => `
-    <a class="card" href="browse.html?path=${prefix}/${item.folder}">
-      <div class="card-top">
-        <div class="card-icon">${item.icon || "📚"}</div>
-        <span class="pill">${item.tag || "PYQ"}</span>
-      </div>
-      <h3>${item.name || item.title}</h3>
-      <p>${item.description || ""}</p>
-      <div class="card-footer">
-        <span>Open Tests</span>
-        <span>→</span>
-      </div>
-    </a>
-  `).join("");
-}
-
-modeTabs.forEach(tab => {
-  tab.addEventListener("click", () => {
-    modeTabs.forEach(t => t.classList.remove("active"));
-    tab.classList.add("active");
-    loadMode(tab.dataset.mode);
+// Bottom Navigation
+document.querySelectorAll(".nav-item").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const tab = btn.dataset.tab;
+    document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    ["home", "courses", "tests", "profile"].forEach(t => {
+      document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
+    });
+    if (tab === "courses") renderSaved();
+    if (tab === "tests") renderAllTests();
+    if (tab === "profile") renderProfile();
+    window.scrollTo({ top: 0, behavior: "smooth" });
   });
 });
 
-if (searchInput) {
-  searchInput.addEventListener("input", renderCards);
+// Load catalog.json
+fetch("data/catalog.json")
+  .then(res => res.json())
+  .then(data => {
+    catalog = data.items || [];
+    renderCatalog();
+    renderAllTests();
+    renderProfile();
+  })
+  .catch(() => {
+    document.getElementById("catalogGrid").innerHTML =
+      `<div class="card"><div class="card-body"><h3>⚠ Catalog load nahi hua</h3><p>Check data/catalog.json</p></div></div>`;
+  });
+
+function getStickerClass(tag, ready) {
+  if (!ready) return "sticker-soon";
+  const t = (tag || "").toLowerCase();
+  if (t.includes("trend") || t.includes("popular")) return "sticker-trending";
+  if (t.includes("special")) return "sticker-special";
+  return "sticker-live";
 }
 
-loadMode("exam");
+function buildCardHtml(item) {
+  const ready = item.ready !== false;
+  const tagText = ready ? (item.tag || "LIVE") : "🔒 Soon";
+  const stickerCls = getStickerClass(tagText, ready);
+
+  const thumb = item.thumbnail
+    ? `<img src="${item.thumbnail}" alt="${item.title}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><span class="thumb-icon" style="display:none;">${item.icon}</span>`
+    : `<span class="thumb-icon">${item.icon || "📚"}</span>`;
+
+  return `
+    <div class="card ${ready ? "" : "coming-soon"}" data-id="${item.id}">
+      <div class="card-thumb" style="background:${item.gradient || 'linear-gradient(135deg,#1d4ed8,#7c3aed)'}">
+        ${thumb}
+        <span class="sticker ${stickerCls}">${tagText}</span>
+      </div>
+      <div class="card-body">
+        <h3>${item.title}</h3>
+        <p>${item.subtitle || ""}</p>
+        <div class="card-footer">
+          <span>${ready ? `${(item.tests || []).length} Tests` : "Coming Soon"}</span>
+          <span>${ready ? "Open →" : "⏳"}</span>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderCatalog() {
+  const q = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
+  const list = catalog
+    .filter(item => activeFilter === "all" || item.group === activeFilter)
+    .filter(item =>
+      item.title.toLowerCase().includes(q) ||
+      (item.subtitle || "").toLowerCase().includes(q)
+    )
+    .sort((a, b) => (b.ready !== false) - (a.ready !== false));
+
+  const grid = document.getElementById("catalogGrid");
+  if (!list.length) {
+    grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;"><div class="card-body"><h3>Koi result nahi mila</h3></div></div>`;
+    return;
+  }
+
+  grid.innerHTML = list.map(buildCardHtml).join("");
+  grid.querySelectorAll(".card:not(.coming-soon)").forEach(el => {
+    el.addEventListener("click", () => openCourseModal(el.dataset.id));
+  });
+}
+
+function renderSaved() {
+  const saved = getSavedIds();
+  const list = catalog.filter(i => saved.includes(i.id));
+  const grid = document.getElementById("savedGrid");
+  if (!list.length) {
+    grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;"><div class="card-body"><h3>Abhi koi course save nahi hai</h3><p>Home par kisi bhi live course ko khol kar "Save Course" par click karein.</p></div></div>`;
+    return;
+  }
+  grid.innerHTML = list.map(buildCardHtml).join("");
+  grid.querySelectorAll(".card:not(.coming-soon)").forEach(el => {
+    el.addEventListener("click", () => openCourseModal(el.dataset.id));
+  });
+}
+
+function renderAllTests() {
+  const box = document.getElementById("allTestsList");
+  const rows = [];
+  catalog.filter(c => c.ready !== false).forEach(course => {
+    (course.tests || []).forEach(t => {
+      rows.push(`
+        <div class="test-row">
+          <div>
+            <h4>${course.icon} ${t.title}</h4>
+            <div class="test-meta">${course.title} • ${t.questions} Qs • ${t.time} Min</div>
+          </div>
+          <a class="btn-start" href="quiz.html?file=data/tests/${course.folder}/${t.file}">Start →</a>
+        </div>`);
+    });
+  });
+  box.innerHTML = rows.join("") || `<p style="color:var(--muted);">No live tests found.</p>`;
+}
+
+// Filter chips & search
+document.querySelectorAll(".chip").forEach(chip => {
+  chip.addEventListener("click", () => {
+    document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+    chip.classList.add("active");
+    activeFilter = chip.dataset.filter;
+    renderCatalog();
+  });
+});
+document.getElementById("searchInput")?.addEventListener("input", renderCatalog);
+
+// Modal logic
+const modal = document.getElementById("courseModal");
+function openCourseModal(id) {
+  currentCourse = catalog.find(i => i.id === id);
+  if (!currentCourse) return;
+  modalTab = "overview";
+  document.getElementById("modalTitle").textContent = currentCourse.title;
+  document.getElementById("modalThumbWrap").innerHTML = `
+    <div class="card-thumb" style="border-radius:12px; background:${currentCourse.gradient}">
+      ${currentCourse.thumbnail
+        ? `<img src="${currentCourse.thumbnail}" alt="${currentCourse.title}" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><span class="thumb-icon" style="display:none;">${currentCourse.icon}</span>`
+        : `<span class="thumb-icon">${currentCourse.icon}</span>`}
+    </div>`;
+  document.querySelectorAll(".modal-tab").forEach(b => b.classList.toggle("active", b.dataset.mtab === "overview"));
+  renderModalBody();
+  modal.classList.remove("hidden");
+}
+
+function renderModalBody() {
+  const body = document.getElementById("modalBody");
+  if (!currentCourse) return;
+  const isSaved = getSavedIds().includes(currentCourse.id);
+
+  if (modalTab === "overview") {
+    body.innerHTML = `
+      <p style="color:var(--muted); margin-bottom:14px;">${currentCourse.overview || currentCourse.subtitle}</p>
+      <div class="test-row">
+        <div>
+          <h4>Total Practice Sets</h4>
+          <div class="test-meta">${(currentCourse.tests || []).length} Live Tests Available</div>
+        </div>
+        <button class="btn-start" id="saveCourseBtn" type="button">
+          ${isSaved ? "★ Saved" : "☆ Save Course"}
+        </button>
+      </div>`;
+    document.getElementById("saveCourseBtn").addEventListener("click", () => toggleSaveCourse(currentCourse.id));
+  } else {
+    body.innerHTML = (currentCourse.tests || []).map(t => `
+      <div class="test-row">
+        <div>
+          <h4>${t.title}</h4>
+          <div class="test-meta">${t.questions} Qs • ${t.time} Min • ${t.tag || "PYQ"}</div>
+        </div>
+        <a class="btn-start" href="quiz.html?file=data/tests/${currentCourse.folder}/${t.file}">Start Test →</a>
+      </div>`).join("");
+  }
+}
+
+document.querySelectorAll(".modal-tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    modalTab = tab.dataset.mtab;
+    document.querySelectorAll(".modal-tab").forEach(b => b.classList.toggle("active", b === tab));
+    renderModalBody();
+  });
+});
+document.getElementById("closeModal").addEventListener("click", () => modal.classList.add("hidden"));
+modal.addEventListener("click", e => { if (e.target === modal) modal.classList.add("hidden"); });
+
+// Profile
+function renderProfile() {
+  const name = localStorage.getItem("player_name") || "Student";
+  document.getElementById("profileName").textContent = name;
+  document.getElementById("profileAvatar").textContent = name.charAt(0).toUpperCase();
+}
+document.getElementById("editNameBtn")?.addEventListener("click", () => {
+  const next = prompt("Apna naam likhein:", localStorage.getItem("player_name") || "");
+  if (next && next.trim()) {
+    localStorage.setItem("player_name", next.trim());
+    renderProfile();
+  }
+});
