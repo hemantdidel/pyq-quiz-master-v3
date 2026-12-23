@@ -95,9 +95,27 @@
         { "chapter": "3. हार्डवेयर एवं सॉफ्टवेयर (ऑपरेटिंग सिस्टम)", "title": "Practice MCQ Set-03 (50 Qs)", "file": "ch03-mcq-03.json", "questions": 50, "time": 35, "tag": "MCQ" },
         { "chapter": "3. हार्डवेयर एवं सॉफ्टवेयर (ऑपरेटिंग सिस्टम)", "title": "Practice MCQ Set-04 (56 Qs)", "file": "ch03-mcq-04.json", "questions": 56, "time": 40, "tag": "MCQ" },
 
+        { "chapter": "4. मेमोरी", "title": "RPSC & RSSB PYQs (57 Qs)", "file": "ch04-rpsc-rssb.json", "questions": 57, "time": 40, "tag": "PYQ" },
+        { "chapter": "4. मेमोरी", "title": "Police Constable PYQs (47 Qs)", "file": "ch04-police-pyq.json", "questions": 47, "time": 35, "tag": "PYQ" },
         { "chapter": "4. मेमोरी", "title": "Practice MCQ Set-01 (50 Qs)", "file": "ch04-mcq-01.json", "questions": 50, "time": 35, "tag": "MCQ" },
         { "chapter": "4. मेमोरी", "title": "Practice MCQ Set-02 (50 Qs)", "file": "ch04-mcq-02.json", "questions": 50, "time": 35, "tag": "MCQ" },
-        { "chapter": "4. मेमोरी", "title": "Practice MCQ Set-03 (55 Qs)", "file": "ch04-mcq-03.json", "questions": 55, "time": 40, "tag": "MCQ" }
+        { "chapter": "4. मेमोरी", "title": "Practice MCQ Set-03 (55 Qs)", "file": "ch04-mcq-03.json", "questions": 55, "time": 40, "tag": "MCQ" },
+
+        { "chapter": "5. माइक्रोसॉफ्ट वर्ड", "title": "RPSC & RSSB PYQs (65 Qs)", "file": "ch05-rpsc-rssb.json", "questions": 65, "time": 45, "tag": "PYQ" },
+        { "chapter": "5. माइक्रोसॉफ्ट वर्ड", "title": "Police Constable PYQs (43 Qs)", "file": "ch05-police-pyq.json", "questions": 43, "time": 30, "tag": "PYQ" },
+        { "chapter": "5. माइक्रोसॉफ्ट वर्ड", "title": "Practice MCQ Set-01 (50 Qs)", "file": "ch05-mcq-01.json", "questions": 50, "time": 35, "tag": "MCQ" },
+        { "chapter": "5. माइक्रोसॉफ्ट वर्ड", "title": "Practice MCQ Set-02 (50 Qs)", "file": "ch05-mcq-02.json", "questions": 50, "time": 35, "tag": "MCQ" },
+        { "chapter": "5. माइक्रोसॉफ्ट वर्ड", "title": "Practice MCQ Set-03 (50 Qs)", "file": "ch05-mcq-03.json", "questions": 50, "time": 35, "tag": "MCQ" },
+        { "chapter": "5. माइक्रोसॉफ्ट वर्ड", "title": "Practice MCQ Set-04 (50 Qs)", "file": "ch05-mcq-04.json", "questions": 50, "time": 35, "tag": "MCQ" },
+        { "chapter": "5. माइक्रोसॉफ्ट वर्ड", "title": "Practice MCQ Set-05 (45 Qs)", "file": "ch05-mcq-05.json", "questions": 45, "time": 30, "tag": "MCQ" },
+
+        { "chapter": "6. माइक्रोसॉफ्ट एक्सेल", "title": "RPSC & RSSB PYQs (70 Qs)", "file": "ch06-rpsc-rssb.json", "questions": 70, "time": 50, "tag": "PYQ" },
+        { "chapter": "6. माइक्रोसॉफ्ट एक्सेल", "title": "Police Constable PYQs (28 Qs)", "file": "ch06-police-pyq.json", "questions": 28, "time": 20, "tag": "PYQ" },
+        { "chapter": "6. माइक्रोसॉफ्ट एक्सेल", "title": "Practice MCQ Set-01 (50 Qs)", "file": "ch06-mcq-01.json", "questions": 50, "time": 35, "tag": "MCQ" },
+        { "chapter": "6. माइक्रोसॉफ्ट एक्सेल", "title": "Practice MCQ Set-02 (50 Qs)", "file": "ch06-mcq-02.json", "questions": 50, "time": 35, "tag": "MCQ" },
+        { "chapter": "6. माइक्रोसॉफ्ट एक्सेल", "title": "Practice MCQ Set-03 (50 Qs)", "file": "ch06-mcq-03.json", "questions": 50, "time": 35, "tag": "MCQ" },
+        { "chapter": "6. माइक्रोसॉफ्ट एक्सेल", "title": "Practice MCQ Set-04 (50 Qs)", "file": "ch06-mcq-04.json", "questions": 50, "time": 35, "tag": "MCQ" },
+        { "chapter": "6. माइक्रोसॉफ्ट एक्सेल", "title": "Practice MCQ Set-05 (59 Qs)", "file": "ch06-mcq-05.json", "questions": 59, "time": 40, "tag": "MCQ" }
       ]
     },
     {
