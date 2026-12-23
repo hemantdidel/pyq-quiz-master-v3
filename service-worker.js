@@ -1,26 +1,25 @@
-const CACHE_NAME = "pyq-quiz-v1";
+const CACHE_NAME = "pyq-quiz-master-v3-new";
 
-const urlsToCache = [
-  "/pyq-quiz-master-v3/",
-  "/pyq-quiz-master-v3/index.html",
-  "/pyq-quiz-master-v3/css/style.css",
-  "/pyq-quiz-master-v3/manifest.json"
-];
-
-// Install
-self.addEventListener("install", event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => {
-      return cache.addAll(urlsToCache);
-    })
-  );
+self.addEventListener("install", (event) => {
+  self.skipWaiting();
 });
 
-// Fetch
-self.addEventListener("fetch", event => {
-  event.respondWith(
-    caches.match(event.request).then(response => {
-      return response || fetch(event.request);
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) => {
+      return Promise.all(
+        keys
+          .filter((key) => key !== CACHE_NAME)
+          .map((key) => caches.delete(key))
+      );
     })
+  );
+  self.clients.claim();
+});
+
+// Network-First: Hamesha pehle naya page load kare
+self.addEventListener("fetch", (event) => {
+  event.respondWith(
+    fetch(event.request).catch(() => caches.match(event.request))
   );
 });
