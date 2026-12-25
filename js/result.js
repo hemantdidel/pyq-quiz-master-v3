@@ -20,26 +20,37 @@ if (themeToggle) {
 /* ===========================
    LOAD RESULT
 =========================== */
-const result = JSON.parse(localStorage.getItem("quiz_result"));
+let result = null;
+try {
+  result = JSON.parse(localStorage.getItem("quiz_result") || "null");
+} catch {
+  result = null;
+}
 
 if (!result) {
   window.location.href = "index.html";
 } else {
-  const total = result.total;
-  const score = result.score;
-  const attempted = result.attempted;
+  const total = Number(result.total) || 0;
+  const score = Number(result.score) || 0;
+  const attempted = Number(result.attempted) || 0;
   const correct = score;
-  const wrong = attempted - correct;
-  const unattempted = total - attempted;
+  const wrong = Math.max(0, attempted - correct);
+  const unattempted = Math.max(0, total - attempted);
   const percentage = total ? ((score / total) * 100).toFixed(1) : "0.0";
 
   document.title = "Result | PYQ Quiz Master";
 
-  document.getElementById("score").textContent = `${score}/${total}`;
-  document.getElementById("correct").textContent = correct;
-  document.getElementById("wrong").textContent = wrong;
-  document.getElementById("unattempted").textContent = unattempted;
-  document.getElementById("percentage").textContent = percentage + "%";
+  const scoreEl = document.getElementById("score");
+  const correctEl = document.getElementById("correct");
+  const wrongEl = document.getElementById("wrong");
+  const unattemptedEl = document.getElementById("unattempted");
+  const percentageEl = document.getElementById("percentage");
+
+  if (scoreEl) scoreEl.textContent = `${score}/${total}`;
+  if (correctEl) correctEl.textContent = correct;
+  if (wrongEl) wrongEl.textContent = wrong;
+  if (unattemptedEl) unattemptedEl.textContent = unattempted;
+  if (percentageEl) percentageEl.textContent = percentage + "%";
 
   const playerEl = document.getElementById("playerNameText");
   if (playerEl && result.playerName) {
@@ -60,7 +71,11 @@ document.getElementById("reviewBtn")?.addEventListener("click", () => {
 });
 
 document.getElementById("retryBtn")?.addEventListener("click", () => {
-  history.back();
+  if (window.history.length > 1) {
+    history.back();
+  } else {
+    window.location.href = "index.html";
+  }
 });
 
 document.getElementById("homeBtn")?.addEventListener("click", () => {
