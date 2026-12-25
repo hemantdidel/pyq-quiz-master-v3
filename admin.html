@@ -1,160 +1,105 @@
 <!DOCTYPE html>
-<html lang="hi">
-
+<html lang="hi" data-theme="dark">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | PYQ Quiz Master</title>
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="assets/favicon.ico">
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-<title>Admin Dashboard | PYQ Quiz Master</title>
-
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/admin.css">
-
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/admin.css">
 </head>
-
 <body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-badge">Q</div>
+        <span>🛠 Admin Dashboard</span>
+      </a>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button">☀️ Light</button>
+        <a href="index.html" class="icon-btn">🏠 Home</a>
+        <button id="logoutBtn" class="icon-btn" type="button">🚪 Logout</button>
+      </div>
+    </div>
+  </header>
 
-<header class="header">
+  <main class="container" style="padding-top: 24px;">
+    <h1 class="title" style="font-size: 1.5rem; font-weight: 800; margin-bottom: 18px;">
+      📊 Dashboard
+    </h1>
 
-<div class="logo">
-🛠 Admin Dashboard
-</div>
+    <!-- Stats -->
+    <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin-top: 0; margin-bottom: 20px;">
+      <div class="card stat-card" style="text-align: center;">
+        <h2 id="todayUsers" style="font-size: 1.8rem; font-weight: 800; color: var(--primary);">0</h2>
+        <p style="color: var(--muted); font-size: 0.85rem; font-weight: 600;">Today's Users</p>
+      </div>
 
-<div class="header-actions">
+      <div class="card stat-card" style="text-align: center;">
+        <h2 id="todayAttempts" style="font-size: 1.8rem; font-weight: 800; color: var(--primary);">0</h2>
+        <p style="color: var(--muted); font-size: 0.85rem; font-weight: 600;">Today's Attempts</p>
+      </div>
 
-<a href="index.html" class="btn">
-🏠 Home
-</a>
+      <div class="card stat-card" style="text-align: center;">
+        <h2 id="avgScore" style="font-size: 1.8rem; font-weight: 800; color: var(--success);">0%</h2>
+        <p style="color: var(--muted); font-size: 0.85rem; font-weight: 600;">Average Score</p>
+      </div>
 
-<button
-id="logoutBtn"
-class="btn">
+      <div class="card stat-card" style="text-align: center;">
+        <h2 id="highestScore" style="font-size: 1.8rem; font-weight: 800; color: var(--amber);">0</h2>
+        <p style="color: var(--muted); font-size: 0.85rem; font-weight: 600;">Highest Score</p>
+      </div>
+    </div>
 
-🚪 Logout
+    <!-- Filter -->
+    <div class="filterBar" style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;">
+      <button class="filterBtn icon-btn" data-filter="all" type="button">All</button>
+      <button class="filterBtn icon-btn" data-filter="today" type="button">Today</button>
+      <button class="filterBtn icon-btn" data-filter="yesterday" type="button">Yesterday</button>
+      <button class="filterBtn icon-btn" data-filter="week" type="button">Last 7 Days</button>
+      <button class="filterBtn icon-btn" data-filter="month" type="button">This Month</button>
+    </div>
 
-</button>
+    <!-- Search -->
+    <div class="search-wrap" style="max-width: 100%; margin: 0 0 18px;">
+      <span class="search-icon">🔍</span>
+      <input
+        id="searchInput"
+        class="search"
+        type="text"
+        placeholder="Search Player or Test"
+      >
+    </div>
 
-</div>
+    <!-- Attempts -->
+    <div id="attemptList">
+      <div class="card">
+        Loading...
+      </div>
+    </div>
+  </main>
 
-</header>
+  <script>
+    const themeToggle = document.getElementById("themeToggle");
+    const savedTheme = localStorage.getItem("pqm-theme") || "dark";
+    document.documentElement.setAttribute("data-theme", savedTheme);
 
-<main class="container">
-
-<h1 class="title">
-📊 Dashboard
-</h1>
-
-<!-- Stats -->
-
-<div class="stats-grid">
-
-<div class="card stat-card">
-
-<h2 id="todayUsers">
-0
-</h2>
-
-<p>
-Today's Users
-</p>
-
-</div>
-
-<div class="card stat-card">
-
-<h2 id="todayAttempts">
-0
-</h2>
-
-<p>
-Today's Attempts
-</p>
-
-</div>
-
-<div class="card stat-card">
-
-<h2 id="avgScore">
-0%
-</h2>
-
-<p>
-Average Score
-</p>
-
-</div>
-
-<div class="card stat-card">
-
-<h2 id="highestScore">
-0
-</h2>
-
-<p>
-Highest Score
-</p>
-
-</div>
-
-</div>
-
-<!-- Filter -->
-
-<div class="filterBar">
-
-<button class="filterBtn" data-filter="all">
-All
-</button>
-
-<button class="filterBtn" data-filter="today">
-Today
-</button>
-
-<button class="filterBtn" data-filter="yesterday">
-Yesterday
-</button>
-
-<button class="filterBtn" data-filter="week">
-Last 7 Days
-</button>
-
-<button class="filterBtn" data-filter="month">
-This Month
-</button>
-
-</div>
-
-<!-- Search -->
-
-<input
-
-id="searchInput"
-
-class="search"
-
-type="text"
-
-placeholder="🔍 Search Player or Test">
-
-<!-- Attempts -->
-
-<div
-
-id="attemptList">
-
-<div class="card">
-
-Loading...
-
-</div>
-
-</div>
-
-</main>
-
-<script type="module" src="js/admin.js"></script>
-
+    if (themeToggle) {
+      themeToggle.textContent = savedTheme === "dark" ? "☀️ Light" : "🌙 Dark";
+      themeToggle.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("pqm-theme", next);
+        themeToggle.textContent = next === "dark" ? "☀️ Light" : "🌙 Dark";
+      });
+    }
+  </script>
+  <script type="module" src="js/admin.js"></script>
 </body>
-
 </html>
