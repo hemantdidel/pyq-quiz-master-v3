@@ -1,94 +1,70 @@
-let deferredPrompt;
+"use strict";
+
+let deferredPrompt = null;
 
 const popup = document.getElementById("installPopup");
 const installBtn = document.getElementById("installNow");
 const closeBtn = document.getElementById("closePopup");
 
+const isInstalled =
+  window.matchMedia("(display-mode: standalone)").matches ||
+  window.navigator.standalone === true ||
+  localStorage.getItem("pwaInstalled") === "true";
+
 // यदि पहले से Install है तो कुछ मत दिखाओ
-if (
-    window.matchMedia("(display-mode: standalone)").matches ||
-    localStorage.getItem("pwaInstalled") === "true"
-) {
-
-    if (popup) popup.remove();
-
-}
-
-// Chrome Install Event
-window.addEventListener("beforeinstallprompt", (e) => {
-
+if (isInstalled) {
+  if (popup) popup.remove();
+} else {
+  // Chrome Install Event
+  window.addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault();
-
     deferredPrompt = e;
 
     // यदि User ने पहले Later दबाया है
-    const hideUntil = localStorage.getItem("hideInstallPopupUntil");
-
-    if (hideUntil && Date.now() < Number(hideUntil)) {
-        return;
+    const hideUntil = Number(localStorage.getItem("hideInstallPopupUntil") || 0);
+    if (hideUntil && Date.now() < hideUntil) {
+      return;
     }
 
     setTimeout(() => {
-
-        if (popup) {
-
-            popup.style.display = "block";
-
-        }
-
+      if (popup && deferredPrompt) {
+        popup.style.display = "block";
+      }
     }, 5000);
+  });
 
-});
+  // Install Button
+  if (installBtn) {
+    installBtn.addEventListener("click", async () => {
+      if (!deferredPrompt) return;
 
-// Install Button
-if (installBtn) {
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
 
-    installBtn.onclick = async () => {
+      if (outcome === "accepted") {
+        localStorage.setItem("pwaInstalled", "true");
+      }
 
-        if (!deferredPrompt) return;
+      if (popup) popup.style.display = "none";
+      deferredPrompt = null;
+    });
+  }
 
-        deferredPrompt.prompt();
+  // Later Button
+  if (closeBtn) {
+    closeBtn.addEventListener("click", () => {
+      if (popup) popup.style.display = "none";
 
-        const { outcome } = await deferredPrompt.userChoice;
-
-        if (outcome === "accepted") {
-
-            localStorage.setItem("pwaInstalled", "true");
-
-        }
-
-        popup.style.display = "none";
-
-        deferredPrompt = null;
-
-    };
-
-}
-
-// Later Button
-if (closeBtn) {
-
-    closeBtn.onclick = () => {
-
-        popup.style.display = "none";
-
-        // 7 दिन तक दोबारा नहीं दिखेगा
-        const sevenDays = Date.now() + 7 * 24 * 60 * 60 * 1000;
-
-        localStorage.setItem(
-            "hideInstallPopupUntil",
-            sevenDays
-        );
-
-    };
-
+      // 7 दिन तक दोबारा नहीं दिखेगा
+      const sevenDays = Date.now() + 7 * 24 * 60 * 60 * 1000;
+      localStorage.setItem("hideInstallPopupUntil", String(sevenDays));
+    });
+  }
 }
 
 // Install होने के बाद
 window.addEventListener("appinstalled", () => {
-
-    localStorage.setItem("pwaInstalled", "true");
-
-    if (popup) popup.remove();
-
+  localStorage.setItem("pwaInstalled", "true");
+  if (popup) popup.remove();
+  deferredPrompt = null;
 });
