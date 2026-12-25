@@ -68,7 +68,9 @@
   cursor: pointer;
   transition: 0.2s ease;
 }
-.btn-primary:hover { background: var(--primary-hover); }
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
 
 /* Top Status Card */
 .quiz-top-card {
@@ -132,10 +134,30 @@
   box-shadow: var(--shadow);
 }
 #questionBox h2 {
-  font-size: clamp(1.02rem, 2.5vw, 1.18rem);
-  font-weight: 600;
-  line-height: 1.6;
-  margin-bottom: 18px;
+  font-size: clamp(1.05rem, 2.5vw, 1.18rem);
+  font-weight: 700;
+  line-height: 1.55;
+  margin-bottom: 16px;
+  color: #1e3a8a;
+}
+[data-theme="dark"] #questionBox h2 {
+  color: #93c5fd;
+}
+
+.exam-tag {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 0.78em;
+  font-weight: 700;
+  color: #f59e0b;
+  background: rgba(245, 158, 11, 0.12);
+  padding: 2px 7px;
+  border-radius: 6px;
+  vertical-align: middle;
+}
+[data-theme="light"] .exam-tag {
+  color: #b45309;
+  background: rgba(245, 158, 11, 0.16);
 }
 
 /* Options */
@@ -149,7 +171,7 @@
   border-radius: 12px;
   border: 1.5px solid var(--border);
   background: var(--surface-alt);
-  color: var(--text);
+  color: #1e293b;
   font-size: 0.96rem;
   font-weight: 500;
   cursor: pointer;
@@ -157,6 +179,9 @@
   align-items: center;
   gap: 12px;
   transition: 0.18s ease;
+}
+[data-theme="dark"] .option {
+  color: #e2e8f0;
 }
 .option:hover {
   border-color: var(--primary);
@@ -284,45 +309,11 @@
 }
 
 @media (max-width: 520px) {
-  .q-card { padding: 16px; }
-  .nav-btn { padding: 10px 12px; font-size: 0.84rem; }
-}
-.exam-tag {
-  display: inline-block;
-  margin-left: 6px;
-  font-size: 0.78em;
-  font-weight: 700;
-  color: #f59e0b;
-  background: rgba(245, 158, 11, 0.12);
-  padding: 2px 7px;
-  border-radius: 6px;
-  vertical-align: middle;
-}
-
-[data-theme="light"] .exam-tag {
-  color: #b45309;
-  background: rgba(245, 158, 11, 0.16);
-}
-/* Question Text Styling (Light Mode) */
-#questionBox h2 {
-  color: #1e3a8a;
-  font-weight: 700;
-  font-size: 1.18rem;
-  line-height: 1.55;
-  margin-bottom: 14px;
-}
-
-/* Dark Mode mein Question ka colour */
-[data-theme="dark"] #questionBox h2 {
-  color: #93c5fd;
-}
-
-/* Options ko saaf aur normal rakhein taaki contrast bana rahe */
-.option {
-  color: #1e293b;
-  font-weight: 500;
-}
-
-[data-theme="dark"] .option {
-  color: #e2e8f0;
+  .q-card {
+    padding: 16px;
+  }
+  .nav-btn {
+    padding: 10px 12px;
+    font-size: 0.84rem;
+  }
 }
