@@ -723,3 +723,60 @@ a {
   color: var(--primary);
   background: var(--primary-soft);
 }
+/* Price / Enroll Box inside Course Modal */
+.enroll-card {
+  background: var(--surface-alt);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.price-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.price-mrp {
+  font-size: 0.9rem;
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.price-free {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #10b981;
+}
+.price-badge {
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.16);
+  color: #10b981;
+}
+
+/* Locked Test Style */
+.test-row.locked {
+  opacity: 0.72;
+  background: var(--surface-alt);
+}
+.btn-lock {
+  background: var(--surface);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+.btn-lock:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
