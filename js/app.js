@@ -41,6 +41,8 @@ function getAttemptForTest(folder, file, attempts) {
   return null;
 }
 
+const modal = document.getElementById("courseModal");
+
 function toggleSaveCourse(id) {
   const saved = getSavedIds();
   const idx = saved.indexOf(id);
@@ -50,7 +52,7 @@ function toggleSaveCourse(id) {
   renderSaved();
   if (currentCourse && currentCourse.id === id) {
     const isNowSaved = saved.includes(id);
-    modal.classList.toggle("full-screen", isNowSaved);
+    modal?.classList.toggle("full-screen", isNowSaved);
     renderModalBody();
   }
 }
@@ -59,13 +61,15 @@ function toggleSaveCourse(id) {
 const themeBtn = document.getElementById("themeToggle");
 const savedTheme = localStorage.getItem("pqm-theme") || "dark";
 document.documentElement.setAttribute("data-theme", savedTheme);
-themeBtn.textContent = savedTheme === "dark" ? "☀️ Light" : "🌙 Dark";
-themeBtn.addEventListener("click", () => {
-  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-  document.documentElement.setAttribute("data-theme", next);
-  localStorage.setItem("pqm-theme", next);
-  themeBtn.textContent = next === "dark" ? "☀️ Light" : "🌙 Dark";
-});
+if (themeBtn) {
+  themeBtn.textContent = savedTheme === "dark" ? "☀️ Light" : "🌙 Dark";
+  themeBtn.addEventListener("click", () => {
+    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    localStorage.setItem("pqm-theme", next);
+    themeBtn.textContent = next === "dark" ? "☀️ Light" : "🌙 Dark";
+  });
+}
 
 // Bottom Navigation
 document.querySelectorAll(".nav-item").forEach(btn => {
@@ -74,7 +78,7 @@ document.querySelectorAll(".nav-item").forEach(btn => {
     document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
     ["home", "courses", "tests", "profile"].forEach(t => {
-      document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
+      document.getElementById(`tab-${t}`)?.classList.toggle("hidden", t !== tab);
     });
     if (tab === "courses") renderSaved();
     if (tab === "tests") renderAllTests();
@@ -96,8 +100,11 @@ fetch("data/catalog.json?v=4")
     renderProfile();
   })
   .catch(() => {
-    document.getElementById("catalogGrid").innerHTML =
-      `<div class="card" style="grid-column:1/-1;text-align:center;"><div class="card-body"><h3>⚠ Catalog load nahi hua</h3><p>Check data/catalog.json</p></div></div>`;
+    const grid = document.getElementById("catalogGrid");
+    if (grid) {
+      grid.innerHTML =
+        `<div class="card" style="grid-column:1/-1;text-align:center;"><div class="card-body"><h3>⚠ Catalog load nahi hua</h3><p>Check data/catalog.json</p></div></div>`;
+    }
   });
 
 function getStickerClass(tag, ready) {
@@ -226,6 +233,9 @@ function buildCardHtml(item) {
 }
 
 function renderCatalog() {
+  const grid = document.getElementById("catalogGrid");
+  if (!grid) return;
+
   const q = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
   const list = catalog
     .filter(item => activeFilter === "all" || item.group === activeFilter)
@@ -235,7 +245,6 @@ function renderCatalog() {
     )
     .sort((a, b) => (b.ready !== false) - (a.ready !== false));
 
-  const grid = document.getElementById("catalogGrid");
   if (!list.length) {
     grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;"><div class="card-body"><h3>Koi result nahi mila</h3><p>Filter ya search shabd badal kar dekhein.</p></div></div>`;
     return;
@@ -248,9 +257,11 @@ function renderCatalog() {
 }
 
 function renderSaved() {
+  const grid = document.getElementById("savedGrid");
+  if (!grid) return;
+
   const saved = getSavedIds();
   const list = catalog.filter(i => saved.includes(i.id));
-  const grid = document.getElementById("savedGrid");
   if (!list.length) {
     grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;"><div class="card-body"><h3>Abhi koi course save nahi hai</h3><p>Home par kisi bhi live course ko khol kar "Enroll Free" par click karein.</p></div></div>`;
     return;
@@ -342,10 +353,9 @@ document.querySelectorAll(".chip").forEach(chip => {
 document.getElementById("searchInput")?.addEventListener("input", renderCatalog);
 
 // Modal logic
-const modal = document.getElementById("courseModal");
 function openCourseModal(id) {
   currentCourse = catalog.find(i => i.id === id);
-  if (!currentCourse) return;
+  if (!currentCourse || !modal) return;
 
   // Saved course ko full-screen me kholein, unsaved ko half-screen me
   const isSaved = getSavedIds().includes(currentCourse.id);
@@ -367,7 +377,7 @@ function openCourseModal(id) {
 
 function renderModalBody() {
   const body = document.getElementById("modalBody");
-  if (!currentCourse) return;
+  if (!currentCourse || !body) return;
   const isSaved = getSavedIds().includes(currentCourse.id);
   const mrp = currentCourse.mrp || 499;
 
@@ -437,11 +447,13 @@ document.querySelectorAll(".modal-tab").forEach(tab => {
     renderModalBody();
   });
 });
-document.getElementById("closeModal").addEventListener("click", () => {
-  modal.classList.add("hidden");
-  modal.classList.remove("full-screen");
+
+document.getElementById("closeModal")?.addEventListener("click", () => {
+  modal?.classList.add("hidden");
+  modal?.classList.remove("full-screen");
 });
-modal.addEventListener("click", e => {
+
+modal?.addEventListener("click", e => {
   if (e.target === modal) {
     modal.classList.add("hidden");
     modal.classList.remove("full-screen");
@@ -451,9 +463,12 @@ modal.addEventListener("click", e => {
 // Profile
 function renderProfile() {
   const name = localStorage.getItem("player_name") || "Student";
-  document.getElementById("profileName").textContent = name;
-  document.getElementById("profileAvatar").textContent = name.charAt(0).toUpperCase();
+  const profileName = document.getElementById("profileName");
+  const profileAvatar = document.getElementById("profileAvatar");
+  if (profileName) profileName.textContent = name;
+  if (profileAvatar) profileAvatar.textContent = name.charAt(0).toUpperCase();
 }
+
 document.getElementById("editNameBtn")?.addEventListener("click", () => {
   const next = prompt("Apna naam likhein:", localStorage.getItem("player_name") || "");
   if (next && next.trim()) {
