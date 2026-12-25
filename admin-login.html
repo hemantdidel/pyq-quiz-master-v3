@@ -1,58 +1,137 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="hi" data-theme="dark">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login | PYQ Quiz Master</title>
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="assets/favicon.ico">
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-<title>Admin Login</title>
+  <link rel="stylesheet" href="css/theme.css">
 
-<link rel="stylesheet" href="css/style.css">
-
+  <style>
+    .login-wrap {
+      min-height: calc(100vh - 64px);
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      padding: 28px 24px;
+      gap: 14px;
+    }
+    .login-card h2 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+    .login-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+    .login-input:focus {
+      border-color: var(--primary);
+    }
+    .login-btn {
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.96rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .login-btn:hover {
+      background: var(--primary-hover);
+    }
+    .login-btn:active {
+      transform: scale(0.98);
+    }
+    #msg {
+      color: var(--danger);
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-align: center;
+      min-height: 20px;
+    }
+  </style>
 </head>
-
 <body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-badge">Q</div>
+        <span>PYQ Quiz Master <small style="color:var(--primary)">v3</small></span>
+      </a>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button">☀️ Light</button>
+        <a href="index.html" class="icon-btn">🏠 Home</a>
+      </div>
+    </div>
+  </header>
 
-<div class="container" style="max-width:420px;margin-top:80px;">
+  <main class="login-wrap">
+    <div class="card login-card">
+      <h2>🔐 Admin Login</h2>
 
-<div class="card">
+      <input
+        id="username"
+        class="login-input"
+        type="text"
+        placeholder="Username"
+        autocomplete="username"
+      >
 
-<h2>🔐 Admin Login</h2>
+      <input
+        id="password"
+        class="login-input"
+        type="password"
+        placeholder="Password"
+        autocomplete="current-password"
+      >
 
-<input
-id="username"
-class="search"
-placeholder="Username">
+      <button id="loginBtn" class="login-btn" type="button">
+        Login
+      </button>
 
-<br><br>
+      <p id="msg"></p>
+    </div>
+  </main>
 
-<input
-id="password"
-type="password"
-class="search"
-placeholder="Password">
+  <script>
+    const themeToggle = document.getElementById("themeToggle");
+    const savedTheme = localStorage.getItem("pqm-theme") || "dark";
+    document.documentElement.setAttribute("data-theme", savedTheme);
 
-<br><br>
-
-<button
-id="loginBtn"
-class="btn">
-
-Login
-
-</button>
-
-<p
-id="msg"
-style="color:red;margin-top:15px;">
-
-</p>
-
-</div>
-
-</div>
-
-<script src="js/admin-login.js"></script>
-
+    if (themeToggle) {
+      themeToggle.textContent = savedTheme === "dark" ? "☀️ Light" : "🌙 Dark";
+      themeToggle.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("pqm-theme", next);
+        themeToggle.textContent = next === "dark" ? "☀️ Light" : "🌙 Dark";
+      });
+    }
+  </script>
+  <script src="js/admin-login.js"></script>
 </body>
 </html>
