@@ -1,63 +1,68 @@
 <!DOCTYPE html>
-<html lang="hi">
-
+<html lang="hi" data-theme="dark">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms &amp; Conditions | PYQ Quiz Master</title>
+  <meta name="description" content="Terms and Conditions for PYQ Quiz Master.">
+  <meta name="author" content="Hemant Didel">
+  <link rel="icon" href="assets/favicon.ico">
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-<title>Terms & Conditions | PYQ Quiz Master</title>
-
-<link rel="stylesheet" href="css/style.css">
-
+  <link rel="stylesheet" href="css/theme.css">
 </head>
-
 <body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-badge">Q</div>
+        <span>PYQ Quiz Master <small style="color:var(--primary)">v3</small></span>
+      </a>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button">☀️ Light</button>
+        <a href="index.html" class="icon-btn">🏠 Home</a>
+      </div>
+    </div>
+  </header>
 
-<header class="header">
+  <main class="container" style="padding-top: 28px;">
+    <div class="card" style="padding: 28px; gap: 16px;">
+      <h1 style="font-size: 1.6rem; font-weight: 800;">Terms &amp; Conditions</h1>
+      <p style="font-size: 0.98rem; color: var(--text);">
+        The quizzes available on this website are for educational and practice
+        purposes only.
+      </p>
+      <p style="font-size: 0.98rem; color: var(--text);">
+        Users are responsible for verifying official exam information from
+        respective authorities.
+      </p>
+    </div>
+  </main>
 
-<div class="logo">
-🎯 PYQ Quiz Master
-</div>
+  <footer class="footer">
+    <p><strong>🎯 PYQ Quiz Master</strong></p>
+    <p>Practice • Learn • Succeed</p>
+    <p>Made with ❤️ by <strong>HEMANT DIDEL</strong></p>
+    <p>© 2026 All Rights Reserved</p>
+  </footer>
 
-<a href="index.html" class="btn">
-🏠 Home
-</a>
+  <script>
+    const themeToggle = document.getElementById("themeToggle");
+    const savedTheme = localStorage.getItem("pqm-theme") || "dark";
+    document.documentElement.setAttribute("data-theme", savedTheme);
 
-</header>
-
-<div class="container">
-
-<h1>Terms & Conditions</h1>
-
-<p>
-
-The quizzes available on this website are for educational and practice
-purposes only.
-
-</p>
-
-<p>
-
-Users are responsible for verifying official exam information from
-respective authorities.
-
-</p>
-
-</div>
-
-<footer class="footer">
-
-<p><strong>🎯 PYQ Quiz Master</strong></p>
-
-<p>Practice • Learn • Succeed</p>
-
-<p>Made with ❤️ by <strong>HEMANT DIDEL</strong></p>
-
-<p>© 2026 All Rights Reserved</p>
-
-</footer>
-
+    if (themeToggle) {
+      themeToggle.textContent = savedTheme === "dark" ? "☀️ Light" : "🌙 Dark";
+      themeToggle.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("pqm-theme", next);
+        themeToggle.textContent = next === "dark" ? "☀️ Light" : "🌙 Dark";
+      });
+    }
+  </script>
 </body>
-
 </html>
