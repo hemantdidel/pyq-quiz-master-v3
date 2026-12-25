@@ -3,9 +3,10 @@
 let catalog = [];
 let activeFilter = "all";
 let currentCourse = null;
-let modalTab = "overview";
+let modalTab = "content";
 
 const SAVED_KEY = "pqm_saved_courses";
+const ATTEMPTS_KEYS = ["pqm_attempts", "quizAttempts", "quiz_results"];
 
 function getSavedIds() {
   try {
@@ -15,6 +16,31 @@ function getSavedIds() {
   }
 }
 
+function getAttempts() {
+  for (const key of ATTEMPTS_KEYS) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object" && Object.keys(parsed).length > 0) {
+          return parsed;
+        }
+      }
+    } catch {
+      // ignore invalid JSON
+    }
+  }
+  return {};
+}
+
+function getAttemptForTest(folder, file, attempts) {
+  const fullPath = `data/tests/${folder}/${file}`;
+  if (attempts[fullPath]) return attempts[fullPath];
+  if (attempts[file]) return attempts[file];
+  if (attempts[`${folder}/${file}`]) return attempts[`${folder}/${file}`];
+  return null;
+}
+
 function toggleSaveCourse(id) {
   const saved = getSavedIds();
   const idx = saved.indexOf(id);
@@ -22,7 +48,11 @@ function toggleSaveCourse(id) {
   else saved.push(id);
   localStorage.setItem(SAVED_KEY, JSON.stringify(saved));
   renderSaved();
-  if (currentCourse && currentCourse.id === id) renderModalBody();
+  if (currentCourse && currentCourse.id === id) {
+    const isNowSaved = saved.includes(id);
+    modal.classList.toggle("full-screen", isNowSaved);
+    renderModalBody();
+  }
 }
 
 // Theme toggle
@@ -203,7 +233,7 @@ function renderSaved() {
   const list = catalog.filter(i => saved.includes(i.id));
   const grid = document.getElementById("savedGrid");
   if (!list.length) {
-    grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;"><div class="card-body"><h3>Abhi koi course save nahi hai</h3><p>Home par kisi bhi live course ko khol kar "Save Course" par click karein.</p></div></div>`;
+    grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;"><div class="card-body"><h3>Abhi koi course save nahi hai</h3><p>Home par kisi bhi live course ko khol kar "Overview" tab se "Save Course" par click karein.</p></div></div>`;
     return;
   }
   grid.innerHTML = list.map(buildCardHtml).join("");
@@ -212,32 +242,73 @@ function renderSaved() {
   });
 }
 
+// 3rd Tab: Sirf Attempted Tests + Total Attempted & Average Marks
 function renderAllTests() {
+  const statsBar = document.getElementById("attemptedStatsBar");
   const box = document.getElementById("allTestsList");
-  const blocks = [];
+  if (!box) return;
+
+  const attempts = getAttempts();
+  const attemptedItems = [];
 
   catalog.filter(c => c.ready !== false).forEach(course => {
-    const tests = course.tests || [];
-    const groups = groupTestsByChapter(tests);
-
-    if (groups.length > 0) {
-      blocks.push(buildAccordionHtml(groups, course.folder, course.title));
-    } else {
-      tests.forEach(t => {
-        blocks.push(`
-          <div class="test-row">
-            <div>
-              <h4>${course.icon} ${t.title}</h4>
-              <div class="test-meta">${course.title} • ${t.questions} Qs • ${t.time} Min</div>
-            </div>
-            <a class="btn-start" href="quiz.html?file=data/tests/${course.folder}/${t.file}">Start →</a>
-          </div>`);
-      });
-    }
+    (course.tests || []).forEach(t => {
+      const res = getAttemptForTest(course.folder, t.file, attempts);
+      if (res) {
+        const score = Number(res.score ?? res.correct ?? 0);
+        const total = Number(res.total ?? t.questions ?? 0);
+        attemptedItems.push({ course, test: t, score, total });
+      }
+    });
   });
 
-  box.innerHTML = blocks.join("") || `<p style="color:var(--muted);">No live tests found.</p>`;
-  bindAccordionEvents(box);
+  if (attemptedItems.length === 0) {
+    if (statsBar) {
+      statsBar.innerHTML = `
+        <div class="attempt-stat-card">
+          <div class="attempt-stat-value">0</div>
+          <div class="attempt-stat-label">Total Attempted</div>
+        </div>
+        <div class="attempt-stat-card">
+          <div class="attempt-stat-value">0.00</div>
+          <div class="attempt-stat-label">Average Marks</div>
+        </div>`;
+    }
+    box.innerHTML = `
+      <div class="card" style="text-align:center; padding: 12px 0;">
+        <div class="card-body">
+          <h3>Abhi koi test attempt nahi hua hai</h3>
+          <p>Home ya My Courses se koi bhi test start karein. Complete hone par aapka score aur review yahan dikhega.</p>
+        </div>
+      </div>`;
+    return;
+  }
+
+  const totalAttempted = attemptedItems.length;
+  const totalScore = attemptedItems.reduce((sum, item) => sum + item.score, 0);
+  const avgMarks = (totalScore / totalAttempted).toFixed(2);
+
+  if (statsBar) {
+    statsBar.innerHTML = `
+      <div class="attempt-stat-card">
+        <div class="attempt-stat-value">${totalAttempted}</div>
+        <div class="attempt-stat-label">Total Attempted</div>
+      </div>
+      <div class="attempt-stat-card">
+        <div class="attempt-stat-value">${avgMarks}</div>
+        <div class="attempt-stat-label">Average Marks</div>
+      </div>`;
+  }
+
+  box.innerHTML = attemptedItems.map(({ course, test, score, total }) => `
+    <div class="test-row">
+      <div>
+        <h4>${course.icon || "📝"} ${test.title}</h4>
+        <div class="test-meta">${course.title} • Score: <strong>${score}/${total}</strong></div>
+      </div>
+      <a class="btn-start" href="quiz.html?file=data/tests/${course.folder}/${test.file}">Re-Attempt →</a>
+    </div>
+  `).join("");
 }
 
 // Filter chips & search
@@ -256,7 +327,13 @@ const modal = document.getElementById("courseModal");
 function openCourseModal(id) {
   currentCourse = catalog.find(i => i.id === id);
   if (!currentCourse) return;
-  modalTab = "overview";
+
+  // Saved course ko full-screen me kholein, unsaved ko half-screen me
+  const isSaved = getSavedIds().includes(currentCourse.id);
+  modal.classList.toggle("full-screen", isSaved);
+
+  // Sabhi courses me by default CONTENT tab khulega
+  modalTab = "content";
   document.getElementById("modalTitle").textContent = currentCourse.title;
   document.getElementById("modalThumbWrap").innerHTML = `
     <div class="card-thumb" style="border-radius:12px; background:${currentCourse.gradient}">
@@ -264,7 +341,7 @@ function openCourseModal(id) {
         ? `<img src="${currentCourse.thumbnail}" alt="${currentCourse.title}" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><span class="thumb-icon" style="display:none;">${currentCourse.icon}</span>`
         : `<span class="thumb-icon">${currentCourse.icon}</span>`}
     </div>`;
-  document.querySelectorAll(".modal-tab").forEach(b => b.classList.toggle("active", b.dataset.mtab === "overview"));
+  document.querySelectorAll(".modal-tab").forEach(b => b.classList.toggle("active", b.dataset.mtab === "content"));
   renderModalBody();
   modal.classList.remove("hidden");
 }
@@ -314,8 +391,16 @@ document.querySelectorAll(".modal-tab").forEach(tab => {
     renderModalBody();
   });
 });
-document.getElementById("closeModal").addEventListener("click", () => modal.classList.add("hidden"));
-modal.addEventListener("click", e => { if (e.target === modal) modal.classList.add("hidden"); });
+document.getElementById("closeModal").addEventListener("click", () => {
+  modal.classList.add("hidden");
+  modal.classList.remove("full-screen");
+});
+modal.addEventListener("click", e => {
+  if (e.target === modal) {
+    modal.classList.add("hidden");
+    modal.classList.remove("full-screen");
+  }
+});
 
 // Profile
 function renderProfile() {
