@@ -1,6 +1,6 @@
 /* ==========================================
    PYQ Quiz Master v3
-   Quiz Engine - Modern UI (Logic Intact)
+   Quiz Engine - Modern UI (Universal JSON + Score Fix)
 ========================================== */
 
 // THEME SYNC
@@ -32,6 +32,7 @@ function getPlayerId() {
 
 const QuizApp = {
   data: [],
+  title: "",
   current: 0,
   answers: [],
   totalTime: 0,
@@ -71,6 +72,7 @@ function loadURL() {
 }
 
 function saveState() {
+  if (!QuizApp.storageKey) return;
   const state = {
     current: QuizApp.current,
     answers: QuizApp.answers,
@@ -85,21 +87,49 @@ function loadState() {
   try {
     const state = JSON.parse(saved);
     QuizApp.current = state.current ?? 0;
-    QuizApp.answers = state.answers ?? [];
+    QuizApp.answers = Array.isArray(state.answers) ? state.answers : [];
     QuizApp.remainingTime = state.remainingTime ?? 0;
   } catch (e) {
     console.log(e);
   }
 }
 
+// Dono JSON formats ko automatic normalize karega
+function normalizeQuizData(raw) {
+  let list = [];
+  let customTitle = "";
+
+  if (Array.isArray(raw)) {
+    list = raw;
+  } else if (raw && typeof raw === "object" && Array.isArray(raw.questions)) {
+    list = raw.questions;
+    customTitle = raw.title || "";
+  } else {
+    throw new Error("Invalid quiz data format");
+  }
+
+  const normalized = list.map((item) => ({
+    question: item.question ?? item.q ?? "",
+    options: Array.isArray(item.options) ? item.options : [],
+    answer: Number(item.answer ?? item.ans ?? 0),
+    explanation: item.explanation ?? item.exp ?? "",
+    exam: item.exam ?? ""
+  }));
+
+  return { list: normalized, customTitle };
+}
+
 async function loadQuiz() {
   try {
     const response = await fetch(QuizApp.dataPath);
     if (!response.ok) throw new Error("Unable to load quiz data");
-    QuizApp.data = await response.json();
-    if (!Array.isArray(QuizApp.data)) throw new Error("Invalid quiz data format");
+    const raw = await response.json();
 
-    if (QuizApp.answers.length === 0) {
+    const { list, customTitle } = normalizeQuizData(raw);
+    QuizApp.data = list;
+    QuizApp.title = customTitle;
+
+    if (QuizApp.answers.length !== QuizApp.data.length) {
       QuizApp.answers = new Array(QuizApp.data.length).fill(null);
     }
 
@@ -108,21 +138,29 @@ async function loadQuiz() {
       QuizApp.remainingTime = QuizApp.totalTime;
     }
 
-    const parts = QuizApp.dataPath
-      .replace("data/", "")
-      .replace(".json", "")
-      .split("/");
+    if (DOM.title) {
+      if (customTitle) {
+        DOM.title.textContent = customTitle;
+      } else {
+        const parts = QuizApp.dataPath
+          .replace("data/", "")
+          .replace(".json", "")
+          .split("/");
 
-    DOM.title.textContent = parts
-      .slice(-2)
-      .join(" • ")
-      .replaceAll("-", " ")
-      .toUpperCase();
+        DOM.title.textContent = parts
+          .slice(-2)
+          .join(" • ")
+          .replaceAll("-", " ")
+          .toUpperCase();
+      }
+    }
 
     initQuiz();
   } catch (error) {
     console.error(error);
-    DOM.questionBox.innerHTML = `<h2>⚠ Quiz load failed</h2><p>${error.message}</p>`;
+    if (DOM.questionBox) {
+      DOM.questionBox.innerHTML = `<h2>⚠ Quiz load failed</h2><p>${error.message}</p>`;
+    }
   }
 }
 
@@ -141,7 +179,7 @@ function showResumeDialog() {
   if (!saved) return;
   try {
     const state = JSON.parse(saved);
-    if (Array.isArray(state.answers) && state.answers.some(a => a !== null)) {
+    if (Array.isArray(state.answers) && state.answers.some(a => a !== null && a !== undefined)) {
       const resume = confirm("पिछला Quiz मिला।\nवहाँ से जारी रखें?");
       if (!resume) {
         localStorage.removeItem(QuizApp.storageKey);
@@ -159,24 +197,30 @@ function renderQuestion() {
   const q = QuizApp.data[QuizApp.current];
   if (!q) return;
 
-  DOM.questionNumber.textContent = `Question ${QuizApp.current + 1} / ${QuizApp.data.length}`;
+  if (DOM.questionNumber) {
+    DOM.questionNumber.textContent = `Question ${QuizApp.current + 1} / ${QuizApp.data.length}`;
+  }
   const examBadge = q.exam
     ? ` <span class="exam-tag">[${q.exam}]</span>`
     : "";
 
-  DOM.questionBox.innerHTML = `<h2>Q${QuizApp.current + 1}. ${q.question}${examBadge}</h2>`;
+  if (DOM.questionBox) {
+    DOM.questionBox.innerHTML = `<h2>Q${QuizApp.current + 1}. ${q.question}${examBadge}</h2>`;
+  }
+  if (!DOM.optionsBox) return;
   DOM.optionsBox.innerHTML = "";
 
   const keys = ["A", "B", "C", "D", "E"];
 
   q.options.forEach((option, index) => {
     const item = document.createElement("div");
-    item.className = "option" + (QuizApp.answers[QuizApp.current] === index ? " selected" : "");
+    const isSelected = QuizApp.answers[QuizApp.current] === index;
+    item.className = "option" + (isSelected ? " selected" : "");
 
     item.innerHTML = `
       <span class="opt-key">${keys[index] || index + 1}</span>
       <label style="cursor:pointer; flex:1;">
-        <input type="radio" name="quizOption" value="${index}" ${QuizApp.answers[QuizApp.current] === index ? "checked" : ""}>
+        <input type="radio" name="quizOption" value="${index}" ${isSelected ? "checked" : ""}>
         ${option}
       </label>
     `;
@@ -194,11 +238,12 @@ function renderQuestion() {
 
   updatePalette();
   updateProgress();
-  DOM.prevBtn.disabled = QuizApp.current === 0;
-  DOM.nextBtn.disabled = QuizApp.current === QuizApp.data.length - 1;
+  if (DOM.prevBtn) DOM.prevBtn.disabled = QuizApp.current === 0;
+  if (DOM.nextBtn) DOM.nextBtn.disabled = QuizApp.current === QuizApp.data.length - 1;
 }
 
 function createPalette() {
+  if (!DOM.palette) return;
   DOM.palette.innerHTML = "";
   QuizApp.data.forEach((_, index) => {
     const btn = document.createElement("button");
@@ -216,34 +261,42 @@ function createPalette() {
 }
 
 function updatePalette() {
+  if (!DOM.palette) return;
   const buttons = DOM.palette.querySelectorAll(".palette-btn");
   buttons.forEach((btn, index) => {
     btn.classList.remove("current", "answered");
     if (index === QuizApp.current) btn.classList.add("current");
-    if (QuizApp.answers[index] !== null) btn.classList.add("answered");
+    if (QuizApp.answers[index] !== null && QuizApp.answers[index] !== undefined) {
+      btn.classList.add("answered");
+    }
   });
 }
 
 function updateProgress() {
-  const answered = QuizApp.answers.filter(x => x !== null).length;
+  if (!DOM.progress) return;
+  const answered = QuizApp.answers.filter(x => x !== null && x !== undefined).length;
   const percent = QuizApp.data.length ? (answered / QuizApp.data.length) * 100 : 0;
   DOM.progress.style.width = percent + "%";
 }
 
 function bindEvents() {
-  DOM.prevBtn.addEventListener("click", () => {
-    if (QuizApp.current > 0) {
-      QuizApp.current--;
-      renderQuestion();
-    }
-  });
-  DOM.nextBtn.addEventListener("click", () => {
-    if (QuizApp.current < QuizApp.data.length - 1) {
-      QuizApp.current++;
-      renderQuestion();
-    }
-  });
-  if (DOM.paletteToggle) {
+  if (DOM.prevBtn) {
+    DOM.prevBtn.addEventListener("click", () => {
+      if (QuizApp.current > 0) {
+        QuizApp.current--;
+        renderQuestion();
+      }
+    });
+  }
+  if (DOM.nextBtn) {
+    DOM.nextBtn.addEventListener("click", () => {
+      if (QuizApp.current < QuizApp.data.length - 1) {
+        QuizApp.current++;
+        renderQuestion();
+      }
+    });
+  }
+  if (DOM.paletteToggle && DOM.palette) {
     DOM.paletteToggle.addEventListener("click", () => {
       DOM.palette.classList.toggle("show");
     });
@@ -251,6 +304,7 @@ function bindEvents() {
 }
 
 document.addEventListener("keydown", (e) => {
+  if (QuizApp.data.length === 0) return;
   if (e.key === "ArrowLeft" && QuizApp.current > 0) {
     QuizApp.current--;
     renderQuestion();
@@ -273,13 +327,14 @@ document.addEventListener("keydown", (e) => {
 });
 
 function formatTime(seconds) {
-  const min = Math.floor(seconds / 60);
-  const sec = seconds % 60;
+  const safeSec = Math.max(0, seconds);
+  const min = Math.floor(safeSec / 60);
+  const sec = safeSec % 60;
   return String(min).padStart(2, "0") + ":" + String(sec).padStart(2, "0");
 }
 
 function updateTimer() {
-  DOM.timer.textContent = "⏱ " + formatTime(QuizApp.remainingTime);
+  if (DOM.timer) DOM.timer.textContent = "⏱ " + formatTime(QuizApp.remainingTime);
 }
 
 function startTimer() {
@@ -303,11 +358,20 @@ document.addEventListener("visibilitychange", () => {
 function submitQuiz() {
   clearInterval(QuizApp.timer);
   let score = 0;
+
+  // FIXED: null/undefined ko Number(null) === 0 banne se roka gaya hai
   QuizApp.data.forEach((q, index) => {
-    if (Number(QuizApp.answers[index]) === Number(q.answer)) score++;
+    const userAns = QuizApp.answers[index];
+    if (
+      userAns !== null &&
+      userAns !== undefined &&
+      Number(userAns) === Number(q.answer)
+    ) {
+      score++;
+    }
   });
 
-  const attempted = QuizApp.answers.filter(x => x !== null).length;
+  const attempted = QuizApp.answers.filter(x => x !== null && x !== undefined).length;
   const result = {
     total: QuizApp.data.length,
     score: score,
@@ -346,9 +410,11 @@ function submitQuiz() {
   window.location.href = "result.html";
 }
 
-DOM.submitBtn.addEventListener("click", () => {
-  if (confirm("क्या आप टेस्ट सबमिट करना चाहते हैं?")) submitQuiz();
-});
+if (DOM.submitBtn) {
+  DOM.submitBtn.addEventListener("click", () => {
+    if (confirm("क्या आप टेस्ट सबमिट करना चाहते हैं?")) submitQuiz();
+  });
+}
 
 window.addEventListener("beforeunload", () => saveState());
 
@@ -359,14 +425,15 @@ if (savedName && nameInput) nameInput.value = savedName;
 
 if (startBtn) {
   startBtn.addEventListener("click", () => {
-    const name = document.getElementById("studentNameInput").value.trim();
+    const name = (document.getElementById("studentNameInput")?.value || "").trim();
     if (!name) {
       alert("कृपया अपना नाम दर्ज करें");
       return;
     }
     localStorage.setItem("player_name", name);
-    document.getElementById("nameModal").remove();
-    document.getElementById("quizContainer").style.display = "block";
+    document.getElementById("nameModal")?.remove();
+    const quizContainer = document.getElementById("quizContainer");
+    if (quizContainer) quizContainer.style.display = "block";
     if (!loadURL()) return;
     loadState();
     loadQuiz();
