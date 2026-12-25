@@ -161,10 +161,10 @@ function renderQuestion() {
 
   DOM.questionNumber.textContent = `Question ${QuizApp.current + 1} / ${QuizApp.data.length}`;
   const examBadge = q.exam
-  ? ` <span class="exam-tag">[${q.exam}]</span>`
-  : "";
+    ? ` <span class="exam-tag">[${q.exam}]</span>`
+    : "";
 
-DOM.questionBox.innerHTML = `<h2>Q${QuizApp.current + 1}. ${q.question}${examBadge}</h2>`;
+  DOM.questionBox.innerHTML = `<h2>Q${QuizApp.current + 1}. ${q.question}${examBadge}</h2>`;
   DOM.optionsBox.innerHTML = "";
 
   const keys = ["A", "B", "C", "D", "E"];
@@ -325,7 +325,23 @@ function submitQuiz() {
       .replace(/\//g, "_")
   };
 
+  // Current result page (result.html) ke liye
   localStorage.setItem("quiz_result", JSON.stringify(result));
+
+  // 3rd tab (My Attempted Tests + Average Marks) ke liye history save karein
+  try {
+    const history = JSON.parse(localStorage.getItem("pqm_attempts") || "{}");
+    history[QuizApp.dataPath] = {
+      score: score,
+      total: QuizApp.data.length,
+      attempted: attempted,
+      submittedAt: result.submittedAt
+    };
+    localStorage.setItem("pqm_attempts", JSON.stringify(history));
+  } catch (e) {
+    console.log("History save error:", e);
+  }
+
   localStorage.removeItem(QuizApp.storageKey);
   window.location.href = "result.html";
 }
