@@ -1,2 +1,111 @@
-420
-heheeee
+<!DOCTYPE html>
+<html lang="hi" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 - Page Not Found | PYQ Quiz Master</title>
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="assets/favicon.ico">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/theme.css">
+
+  <style>
+    .error-wrap {
+      min-height: calc(100vh - 180px);
+      display: grid;
+      place-items: center;
+      padding: 32px 16px;
+    }
+    .error-card {
+      max-width: 520px;
+      width: 100%;
+      text-align: center;
+      padding: 36px 24px;
+      gap: 14px;
+    }
+    .error-code {
+      font-size: clamp(3.5rem, 12vw, 5.2rem);
+      font-weight: 800;
+      line-height: 1;
+      color: var(--primary);
+      letter-spacing: -0.04em;
+    }
+    .error-card h1 {
+      font-size: 1.4rem;
+      font-weight: 800;
+    }
+    .error-card p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+    .home-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 8px auto 0;
+      padding: 12px 24px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .home-btn:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-badge">Q</div>
+        <span>PYQ Quiz Master <small style="color:var(--primary)">v3</small></span>
+      </a>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button">☀️ Light</button>
+        <a href="index.html" class="icon-btn">🏠 Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="error-wrap">
+    <div class="card error-card">
+      <div class="error-code">404</div>
+      <h1>अरे भाई, ये 420 वाला रास्ता कहाँ आ गए? 😅</h1>
+      <p>जो पेज आप ढूंढ रहे हैं, वो या तो हटा दिया गया है या फिर गलत लिंक खुल गया है।</p>
+      <a href="index.html" class="home-btn">🏠 वापस Home पर चलें</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p><strong>🎯 PYQ Quiz Master</strong></p>
+    <p>Practice • Learn • Succeed</p>
+    <p>Made with ❤️ by <strong>HEMANT DIDEL</strong></p>
+    <p>© 2026 All Rights Reserved</p>
+  </footer>
+
+  <script>
+    const themeToggle = document.getElementById("themeToggle");
+    const savedTheme = localStorage.getItem("pqm-theme") || "dark";
+    document.documentElement.setAttribute("data-theme", savedTheme);
+
+    if (themeToggle) {
+      themeToggle.textContent = savedTheme === "dark" ? "☀️ Light" : "🌙 Dark";
+      themeToggle.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("pqm-theme", next);
+        themeToggle.textContent = next === "dark" ? "☀️ Light" : "🌙 Dark";
+      });
+    }
+  </script>
+</body>
+</html>
