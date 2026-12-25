@@ -127,8 +127,10 @@ function groupTestsByChapter(tests) {
   return groups;
 }
 
-// Helper: Accordion HTML builder (Total Tests + Total Questions auto-count)
-function buildAccordionHtml(groups, folder, courseTitle = "") {
+// Helper: Accordion HTML builder (1st test free, baaki locked until enrolled)
+function buildAccordionHtml(groups, folder, courseTitle = "", isEnrolled = false, courseId = "") {
+  let globalTestIdx = 0;
+
   return groups.map((g, idx) => {
     const totalTests = g.tests.length;
     const totalQs = g.tests.reduce((sum, t) => sum + (Number(t.questions) || 0), 0);
@@ -143,22 +145,30 @@ function buildAccordionHtml(groups, folder, courseTitle = "") {
           <span class="chapter-acc-arrow">▾</span>
         </button>
         <div class="chapter-acc-body hidden">
-          ${g.tests.map(t => `
-            <div class="test-row test-row-nested">
-              <div>
-                <h4>${t.title}</h4>
-                <div class="test-meta">${t.questions} Qs • ${t.time} Min • ${t.tag || "PYQ"}</div>
-              </div>
-              <a class="btn-start" href="quiz.html?file=data/tests/${folder}/${t.file}">Start →</a>
-            </div>
-          `).join("")}
+          ${g.tests.map(t => {
+            const isUnlocked = isEnrolled || globalTestIdx === 0;
+            const badge = !isEnrolled && globalTestIdx === 0 ? " • 🎁 FREE DEMO" : "";
+            globalTestIdx++;
+
+            return `
+              <div class="test-row test-row-nested ${isUnlocked ? "" : "locked"}">
+                <div>
+                  <h4>${isUnlocked ? "" : "🔒 "}${t.title}</h4>
+                  <div class="test-meta">${t.questions} Qs • ${t.time} Min • ${t.tag || "PYQ"}${badge}</div>
+                </div>
+                ${isUnlocked
+                  ? `<a class="btn-start" href="quiz.html?file=data/tests/${folder}/${t.file}">Start →</a>`
+                  : `<button class="btn-lock" type="button" data-unlock-id="${courseId}">🔒 Unlock</button>`
+                }
+              </div>`;
+          }).join("")}
         </div>
       </div>
     `;
   }).join("");
 }
 
-// Helper: Accordion click event bind karne ke liye
+// Helper: Accordion + Unlock click bind karne ke liye
 function bindAccordionEvents(container) {
   container.querySelectorAll(".chapter-acc-head").forEach(head => {
     head.addEventListener("click", () => {
@@ -166,7 +176,6 @@ function bindAccordionEvents(container) {
       const body = card.querySelector(".chapter-acc-body");
       const isOpen = card.classList.contains("open");
 
-      // Baaki open chapters ko band karein
       container.querySelectorAll(".chapter-acc").forEach(other => {
         other.classList.remove("open");
         other.querySelector(".chapter-acc-body")?.classList.add("hidden");
@@ -175,6 +184,16 @@ function bindAccordionEvents(container) {
       if (!isOpen) {
         card.classList.add("open");
         body.classList.remove("hidden");
+      }
+    });
+  });
+
+  // Unlock button dabane par course free enroll + full-screen
+  container.querySelectorAll("[data-unlock-id]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.unlockId;
+      if (id && !getSavedIds().includes(id)) {
+        toggleSaveCourse(id);
       }
     });
   });
@@ -233,7 +252,7 @@ function renderSaved() {
   const list = catalog.filter(i => saved.includes(i.id));
   const grid = document.getElementById("savedGrid");
   if (!list.length) {
-    grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;"><div class="card-body"><h3>Abhi koi course save nahi hai</h3><p>Home par kisi bhi live course ko khol kar "Overview" tab se "Save Course" par click karein.</p></div></div>`;
+    grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;"><div class="card-body"><h3>Abhi koi course save nahi hai</h3><p>Home par kisi bhi live course ko khol kar "Enroll Free" par click karein.</p></div></div>`;
     return;
   }
   grid.innerHTML = list.map(buildCardHtml).join("");
@@ -350,38 +369,65 @@ function renderModalBody() {
   const body = document.getElementById("modalBody");
   if (!currentCourse) return;
   const isSaved = getSavedIds().includes(currentCourse.id);
+  const mrp = currentCourse.mrp || 499;
+
+  // Top Price / Free Enroll Card
+  const enrollBanner = `
+    <div class="enroll-card">
+      <div>
+        <div class="price-wrap">
+          <span class="price-free">₹0</span>
+          <span class="price-mrp">₹${mrp}</span>
+          <span class="price-badge">100% FREE</span>
+        </div>
+        <div class="test-meta">${isSaved ? "✓ Unlocked • Saare tests khule hue hain" : "1st Test Free • Enroll karke sab unlock karein"}</div>
+      </div>
+      <button class="btn-start" id="saveCourseBtn" type="button">
+        ${isSaved ? "✓ Enrolled" : "Enroll Free →"}
+      </button>
+    </div>`;
 
   if (modalTab === "overview") {
     body.innerHTML = `
+      ${enrollBanner}
       <p style="color:var(--muted); margin-bottom:14px;">${currentCourse.overview || currentCourse.subtitle}</p>
       <div class="test-row">
         <div>
           <h4>Total Practice Sets</h4>
           <div class="test-meta">${(currentCourse.tests || []).length} Live Tests Available</div>
         </div>
-        <button class="btn-start" id="saveCourseBtn" type="button">
-          ${isSaved ? "★ Saved" : "☆ Save Course"}
-        </button>
+        <span style="font-size:0.82rem; font-weight:700; color:var(--primary);">
+          ${isSaved ? "★ In My Courses" : "Full Access Free"}
+        </span>
       </div>`;
-    document.getElementById("saveCourseBtn").addEventListener("click", () => toggleSaveCourse(currentCourse.id));
   } else {
     const tests = currentCourse.tests || [];
     const groups = groupTestsByChapter(tests);
 
     if (groups.length > 0) {
-      body.innerHTML = buildAccordionHtml(groups, currentCourse.folder);
+      body.innerHTML = enrollBanner + buildAccordionHtml(groups, currentCourse.folder, "", isSaved, currentCourse.id);
       bindAccordionEvents(body);
     } else {
-      body.innerHTML = tests.map(t => `
-        <div class="test-row">
-          <div>
-            <h4>${t.title}</h4>
-            <div class="test-meta">${t.questions} Qs • ${t.time} Min • ${t.tag || "PYQ"}</div>
-          </div>
-          <a class="btn-start" href="quiz.html?file=data/tests/${currentCourse.folder}/${t.file}">Start Test →</a>
-        </div>`).join("");
+      body.innerHTML = enrollBanner + tests.map((t, idx) => {
+        const isUnlocked = isSaved || idx === 0;
+        const badge = !isSaved && idx === 0 ? " • 🎁 FREE DEMO" : "";
+        return `
+          <div class="test-row ${isUnlocked ? "" : "locked"}">
+            <div>
+              <h4>${isUnlocked ? "" : "🔒 "}${t.title}</h4>
+              <div class="test-meta">${t.questions} Qs • ${t.time} Min • ${t.tag || "PYQ"}${badge}</div>
+            </div>
+            ${isUnlocked
+              ? `<a class="btn-start" href="quiz.html?file=data/tests/${currentCourse.folder}/${t.file}">Start Test →</a>`
+              : `<button class="btn-lock" type="button" data-unlock-id="${currentCourse.id}">🔒 Unlock</button>`
+            }
+          </div>`;
+      }).join("");
+      bindAccordionEvents(body);
     }
   }
+
+  document.getElementById("saveCourseBtn")?.addEventListener("click", () => toggleSaveCourse(currentCourse.id));
 }
 
 document.querySelectorAll(".modal-tab").forEach(tab => {
